@@ -29,15 +29,34 @@ dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{colo
 #pan{display:none}
 @media(max-width:650px){#pan{display:block;color:#e5bd88;font:12px system-ui;margin:0 0 12px}body{padding-top:8px}header p{font-size:16px;margin-bottom:12px}#shortcuts button{padding:8px 7px}nav{margin-bottom:10px}}
 @media(prefers-reduced-motion:no-preference){.spot:before{animation:spark 3.5s ease-in-out infinite alternate}.spot:nth-child(odd):before{animation-delay:-2s}@keyframes spark{from{opacity:.73}to{opacity:1}}dialog[open]{animation:read .3s ease-out}@keyframes read{from{opacity:0;transform:translateY(10px)}}}
+#locked{touch-action:manipulation;user-select:none}
+#knock{display:block;width:100%;padding:0;color:inherit}#knock span{display:block;font-size:32px;margin:8px auto 12px}
+#gate form{display:grid;gap:14px}#phrase{min-width:0;width:100%;border:1px solid #986647;background:#fff6db;color:#431828;font-size:17px;padding:12px;border-radius:4px}
+#gate button[type=submit],#enterRoom{background:#681c32;color:#ffebbd;border-radius:4px}
+#gate output{font-size:15px}#gate output:empty{display:none}#gate p{text-align:center}
+#goldNote svg{width:130px;filter:brightness(1.18) saturate(1.4) drop-shadow(0 3px 5px #a86c24aa)}
+#cancelGate{position:absolute;right:9px;top:2px;font-size:25px}
+#number.author{color:#ffdc7a}
 </style></head><body>
 <nav><a href="./">← Kaf Dağı’na dön</a><span id="number"></span></nav>
-<div id="locked"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div id="locked"><button id="knock" aria-label="Kapıyı çal"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="keyBrass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".32" stop-color="#bc772e"/><stop offset=".49" stop-color="#ffe7a1"/><stop offset=".64" stop-color="#b66c28"/><stop offset=".89" stop-color="#e0aa4c"/><stop offset="1" stop-color="#774121"/></linearGradient></defs>
 <g transform="rotate(-8 65 30)" stroke="#6f3c1d" stroke-width="1" fill="url(#keyBrass)">
 <path d="M43 27H120Q126 30 120 33H117V46H111V40H106V45H99V33H43Z"/>
 <path fill-rule="evenodd" d="M18 18C21 4 41 5 42 19Q55 21 52 31Q54 39 42 41C39 55 20 55 18 42C1 41 2 18 18 18ZM22 21C22 9 38 10 38 22Q47 22 47 30Q47 38 38 38C37 49 22 50 22 38C9 38 9 21 22 21Z"/>
 <path d="M18 30Q29 28 30 16Q31 28 43 30Q31 32 30 44Q28 32 18 30Z"/><circle cx="30" cy="30" r="4" fill="#ab2033" stroke="#ffd785"/><path d="M50 23H55V37H50ZM57 25H60V35H57ZM93 25H96V35H93Z"/>
-</g></svg><h1>Kapı kilitli.</h1><p>Onuncu gelişinde anahtarını elmanın altında bulacaksın.</p></div>
+</g></svg><span>Kapı kilitli.</span></button><p>Onuncu gelişinde anahtarını elmanın altında bulacaksın.</p></div>
+<dialog id="gate" aria-labelledby="gateTitle">
+<button id="cancelGate" aria-label="Kapat">×</button>
+<h2 id="gateTitle">Kim o?</h2>
+<form id="verify" autocomplete="off">
+<label for="phrase">Müellifin parolası</label>
+<input type="password" id="phrase" autocapitalize="none" spellcheck="false" autocomplete="off" required maxlength="90">
+<output id="answer" role="status"></output>
+<button type="submit">Kapıyı aç</button>
+</form>
+<div id="goldNote" hidden><p>Ah, siz miydiniz? Kusuruma bakmayın efendim. Kendi evinizin kapısını size açtıracak hâlimiz yok ya.</p><button id="enterRoom">Odaya gir</button></div>
+</dialog>
 <main hidden>
 <header><h1>Müdavimler Odası</h1><p>Çayını nasıl içtiğini hâlâ bilmiyorum. İki türlü de demledim.</p></header>
 <span id="pan">‹ Odayı sağa sola kaydır ›</span>
@@ -49,11 +68,44 @@ dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{colo
 (()=>{
  const find=id=>document.getElementById(id);
  function visits(){try{const n=JSON.parse(localStorage.getItem('dylasa.visits.v1'))?.count;return Number.isSafeInteger(n)?n:0}catch{return 0}}
- function guard(){if(visits()<10)location.reload()}
- if(visits()<10)return;
+ function author(){try{return localStorage.getItem('dylasa.gold.v1')==='yes'}catch{return false}}
+ function guard(){if(visits()<10&&!author())location.reload()}
+ if(visits()<10&&!author()){
+   const gate=find('gate'),phrase=find('phrase'),answer=find('answer');
+   let clicks=0,reset;
+   find('locked').onclick=()=>{
+     clearTimeout(reset);
+     if(++clicks===5){
+       clicks=0;gate.showModal();phrase.focus();
+     }else reset=setTimeout(()=>clicks=0,3500);
+   };
+   function wipe(){phrase.value='';answer.textContent=''}
+   gate.onclose=()=>{wipe();if(author())location.reload()};
+   find('cancelGate').onclick=()=>gate.close();
+   find('enterRoom').onclick=()=>gate.close();
+   find('verify').onsubmit=async e=>{
+     e.preventDefault();
+     try{
+       const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(phrase.value.trim()));
+       const code=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+       if(code!=='db777ec896d7adfac1e44370cad4e38d6524fc196489ee8b2fa425dfbfa5d7d7'){answer.textContent='Olmadı. Bir daha dene.';phrase.select();return}
+       localStorage.setItem('dylasa.gold.v1','yes');wipe();
+       find('verify').hidden=true;find('verify').style.display='none';
+       find('gateTitle').textContent='Altın anahtar';
+       const key=find('knock').querySelector('svg').cloneNode(true);
+       key.querySelector('linearGradient').id='goldGift';
+       key.querySelectorAll('stop').forEach((s,i)=>s.setAttribute('stop-color',i%2?'#c78612':'#fff38a'));
+       key.querySelector('g').setAttribute('fill','url(#goldGift)');
+       find('goldNote').prepend(key);find('goldNote').hidden=false;find('enterRoom').focus();
+     }catch{answer.textContent='Anahtarı kaydedemedim. Tarayıcının site verilerine izin verdiğinden emin ol.'}
+   };
+   window.addEventListener('pageshow',()=>{if(author()||visits()>=10)location.reload()});
+   window.addEventListener('storage',()=>{if(author()||visits()>=10)location.reload()});
+   return;
+ }
  window.addEventListener('storage',guard);window.addEventListener('pageshow',guard);
  find('locked').hidden=true;document.querySelector('main').hidden=false;
- find('number').textContent=visits()+'. ZİYARET';
+ find('number').textContent=author()?'✦ MÜELLİF':visits()+'. ZİYARET';if(author())find('number').className='author';
  const frame=find('view');find('scene').querySelector('img').src='kule.webp';
  frame.scrollLeft=(frame.scrollWidth-frame.clientWidth)/2;
  const dialog=find('letter'),turn=find('turn');

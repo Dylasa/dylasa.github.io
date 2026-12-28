@@ -136,6 +136,7 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 #brass:hover svg,#brass:focus-visible svg{filter:drop-shadow(0 0 8px #ffb95b99)}
 #brass:focus-visible{outline:1px solid #e3b479}
 @media(prefers-reduced-motion:no-preference){#brass:not([hidden]) svg{animation:gift .95s ease-out}@keyframes gift{from{transform:translateY(-14px) rotate(-28deg);opacity:0}70%{transform:rotate(8deg)}}}
+#brass.gold svg{filter:brightness(1.24) saturate(1.35) drop-shadow(0 0 8px #ffcb55aa)}#brass.gold stop{stop-color:#ffd345}#brass.gold stop:nth-child(odd){stop-color:#fff5aa}#brass.gold span{color:#ffdd77}
 </style></head>
 <body>
 <aside id="music" aria-label="Müzik kutusu">
@@ -528,7 +529,13 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
    const bio=document.getElementById('bio'),key=document.getElementById('brass');
    if(!bio||!key)return;
    bio.textContent=n>=10?'Artık kapıyı çalmana lüzum yok. Anahtarın sende kalsın.':n>=5?'Goo, yine geldiğini söylüyor.':n>=2?'Demek yolu hatırladın.':data.bio;
-   key.hidden=n<10;
+   let gold=false;
+   try{gold=localStorage.getItem('dylasa.gold.v1')==='yes'}catch{}
+   key.hidden=!gold&&n<10;
+   key.classList.toggle('gold',gold);
+   key.querySelector('span').textContent=gold?'Altın anahtar · Müdavimler Odası':'Müdavimler Odası';
+   key.setAttribute('aria-label',(gold?'Altın':'Pirinç')+' anahtarla Müdavimler Odası’nı aç');
+   if(gold)bio.textContent='Hoş geldiniz, müellif hanım.';
  }
  function record(arrival){
    if(document.visibilityState==='hidden'||document.prerendering)return;
@@ -550,9 +557,7 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  arrive();
  window.addEventListener('pageshow',e=>{if(e.persisted)arrive()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')arrive();else if(started){const v=read();if(v.count){v.last=Date.now();try{localStorage.setItem(name,JSON.stringify(v))}catch{}}}});
- window.addEventListener('storage',e=>{if(e.key===name||e.key===null)paint(read().count)});
+ window.addEventListener('storage',e=>{if(e.key===name||e.key==='dylasa.gold.v1'||e.key===null)paint(read().count)});
  setInterval(()=>{if(started)record(false)},60000);
 })();
 </script></body></html>
-
-
