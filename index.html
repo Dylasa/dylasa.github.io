@@ -129,6 +129,13 @@ h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)
 body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index:100;animation:enterDoor 1.65s both}
 @keyframes enterDoor{0%,27%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){body.entering:after{animation:none}}
+
+#brass[hidden]{display:none}
+#brass{background:none;box-shadow:none;border:none;display:flex;flex-direction:column;justify-content:center;gap:1px;width:fit-content;margin:-24px auto 6px;padding:4px 22px;color:#f5cd93;font:italic 16px Georgia,serif}
+#brass svg{width:93px;filter:drop-shadow(0 3px 7px #ef95334d)}
+#brass:hover svg,#brass:focus-visible svg{filter:drop-shadow(0 0 8px #ffb95b99)}
+#brass:focus-visible{outline:1px solid #e3b479}
+@media(prefers-reduced-motion:no-preference){#brass:not([hidden]) svg{animation:gift .95s ease-out}@keyframes gift{from{transform:translateY(-14px) rotate(-28deg);opacity:0}70%{transform:rotate(8deg)}}}
 </style></head>
 <body>
 <aside id="music" aria-label="Müzik kutusu">
@@ -217,7 +224,13 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 <use href="#letterA" x="84"/>
 <path d="M338 80C371 42 397 74 358 86C322 98 245 95 195 112C232 96 319 97 358 84C391 74 373 45 338 80Z"/>
 </g></g>
-<g fill="#f1b97c"><path d="M165 23q1 8 7 9q-6 1-7 9q-1-8-7-9q6-1 7-9M371 38q1 7 6 8q-5 1-6 8q-1-7-6-8q5-1 6-8"/><circle cx="360" cy="37" r="1.6"/><circle cx="174" cy="21" r="1.4"/></g></svg></h1><p id="bio"></p><div id="links"></div>
+<g fill="#f1b97c"><path d="M165 23q1 8 7 9q-6 1-7 9q-1-8-7-9q6-1 7-9M371 38q1 7 6 8q-5 1-6 8q-1-7-6-8q5-1 6-8"/><circle cx="360" cy="37" r="1.6"/><circle cx="174" cy="21" r="1.4"/></g></svg></h1><p id="bio"></p><a id="brass" href="mudavimler.html" hidden aria-label="Pirinç anahtarla Müdavimler Odası’nı aç"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="keyBrass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".32" stop-color="#bc772e"/><stop offset=".49" stop-color="#ffe7a1"/><stop offset=".64" stop-color="#b66c28"/><stop offset=".89" stop-color="#e0aa4c"/><stop offset="1" stop-color="#774121"/></linearGradient></defs>
+<g transform="rotate(-8 65 30)" stroke="#6f3c1d" stroke-width="1" fill="url(#keyBrass)">
+<path d="M43 27H120Q126 30 120 33H117V46H111V40H106V45H99V33H43Z"/>
+<path fill-rule="evenodd" d="M18 18C21 4 41 5 42 19Q55 21 52 31Q54 39 42 41C39 55 20 55 18 42C1 41 2 18 18 18ZM22 21C22 9 38 10 38 22Q47 22 47 30Q47 38 38 38C37 49 22 50 22 38C9 38 9 21 22 21Z"/>
+<path d="M18 30Q29 28 30 16Q31 28 43 30Q31 32 30 44Q28 32 18 30Z"/><circle cx="30" cy="30" r="4" fill="#ab2033" stroke="#ffd785"/><path d="M50 23H55V37H50ZM57 25H60V35H57ZM93 25H96V35H93Z"/>
+</g></svg><span>Müdavimler Odası</span></a><div id="links"></div>
 <section id="mektup" aria-label="Bana yaz">
 <button type="button" id="openLetter" aria-controls="paper" aria-expanded="false">Bana yaz</button>
 <div id="paper" hidden></div>
@@ -237,7 +250,7 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 </template>
 </section>
 <footer id="secret">
-<button type="button" id="keyhole" aria-label="Anahtar deliğinden bak" aria-expanded="false" aria-controls="whisper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="brass" x2=".6" y2="1"><stop stop-color="#ffdf9d"/><stop offset=".5" stop-color="#b17b48"/><stop offset="1" stop-color="#f6ce8a"/></linearGradient></defs><path fill="url(#brass)" stroke="#f7d295" d="M24 2Q28 9 34 9Q32 14 40 19Q36 29 39 36Q31 39 32 46L24 54L16 46Q17 39 9 36Q12 29 8 19Q16 14 14 9Q20 9 24 2Z"/><path fill="#180d14" stroke="#704327" stroke-width="1.6" d="M20 27A7 7 0 1 1 28 27L32 40H16Z"/><path stroke="#664021" stroke-width="2.5" stroke-linecap="round" d="M24 10v.1M24 46v.1"/></svg></button>
+<button type="button" id="keyhole" aria-label="Anahtar deliğinden bak" aria-expanded="false" aria-controls="whisper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="keyholeMetal" x2=".6" y2="1"><stop stop-color="#ffdf9d"/><stop offset=".5" stop-color="#b17b48"/><stop offset="1" stop-color="#f6ce8a"/></linearGradient></defs><path fill="url(#keyholeMetal)" stroke="#f7d295" d="M24 2Q28 9 34 9Q32 14 40 19Q36 29 39 36Q31 39 32 46L24 54L16 46Q17 39 9 36Q12 29 8 19Q16 14 14 9Q20 9 24 2Z"/><path fill="#180d14" stroke="#704327" stroke-width="1.6" d="M20 27A7 7 0 1 1 28 27L32 40H16Z"/><path stroke="#664021" stroke-width="2.5" stroke-linecap="round" d="M24 10v.1M24 46v.1"/></svg></button>
 <span id="whisper" role="status">Buraya kadar indiğine göre burnunu sokmaman gereken meselelere karşı hususi bir alakan var.</span>
 <svg xmlns="http://www.w3.org/2000/svg" id="gooPeek" aria-hidden="true" viewBox="0 0 186 246">
 <defs>
@@ -295,7 +308,7 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#music').className='';doc.querySelector('#musicPanel').hidden=true;doc.querySelector('#musicIcon').setAttribute('aria-expanded','false');doc.querySelector('#musicIcon').setAttribute('aria-label','Müzik kutusu');doc.querySelector('#musicStatus').textContent='Anahtarı çevir.';doc.querySelector('#playTune').textContent='Kur ve çal';doc.querySelector('#turn').disabled=doc.querySelector('#playTune').disabled=false;doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#brass').hidden=true;doc.querySelector('#bio').textContent=data.bio;doc.querySelector('#music').className='';doc.querySelector('#musicPanel').hidden=true;doc.querySelector('#musicIcon').setAttribute('aria-expanded','false');doc.querySelector('#musicIcon').setAttribute('aria-label','Müzik kutusu');doc.querySelector('#musicStatus').textContent='Anahtarı çevir.';doc.querySelector('#playTune').textContent='Kur ve çal';doc.querySelector('#turn').disabled=doc.querySelector('#playTune').disabled=false;doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
 </script><script>
@@ -500,5 +513,46 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  logo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap()}});
  window.addEventListener('pageshow',clean);
 })();
+</script><script>
+(()=>{
+ if(!/^https?:$/.test(location.protocol))return;
+ const name='dylasa.visits.v1',gap=1800000;
+ function read(){
+   try{
+     const v=JSON.parse(localStorage.getItem(name));
+     if(Number.isSafeInteger(v?.count)&&v.count>0&&Number.isFinite(v.last))return v;
+   }catch{}
+   return {count:0,last:0};
+ }
+ function paint(n){
+   const bio=document.getElementById('bio'),key=document.getElementById('brass');
+   if(!bio||!key)return;
+   bio.textContent=n>=10?'Artık kapıyı çalmana lüzum yok. Anahtarın sende kalsın.':n>=5?'Goo, yine geldiğini söylüyor.':n>=2?'Demek yolu hatırladın.':data.bio;
+   key.hidden=n<10;
+ }
+ function record(arrival){
+   if(document.visibilityState==='hidden'||document.prerendering)return;
+   const update=()=>{
+     const now=Date.now(),v=read();
+     if(arrival&&(!v.count||now-v.last>=gap))v.count++;
+     if(!v.count)return;
+     v.last=now;
+     try{localStorage.setItem(name,JSON.stringify(v))}catch{}
+     paint(v.count);
+   };
+   if(navigator.locks)navigator.locks.request(name,update).catch(update);else update();
+ }
+ let started=false;
+ function arrive(){
+   if(document.visibilityState==='hidden'||document.prerendering)return;
+   record(true);started=true;
+ }
+ arrive();
+ window.addEventListener('pageshow',e=>{if(e.persisted)arrive()});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')arrive();else if(started){const v=read();if(v.count){v.last=Date.now();try{localStorage.setItem(name,JSON.stringify(v))}catch{}}}});
+ window.addEventListener('storage',e=>{if(e.key===name||e.key===null)paint(read().count)});
+ setInterval(()=>{if(started)record(false)},60000);
+})();
 </script></body></html>
+
 

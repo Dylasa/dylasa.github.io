@@ -1,0 +1,94 @@
+<!doctype html><html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Müdavimler Odası • Dylasa</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2261%2025%2098%2098%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22red%22%20cx%3D%22.28%22%20cy%3D%22.24%22%20r%3D%22.8%22%3E%3Cstop%20stop-color%3D%22%23ff8571%22%2F%3E%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23cf2038%22%2F%3E%3Cstop%20offset%3D%22.82%22%20stop-color%3D%22%237e061e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23360f1d%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22%23f4bd72%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M108%2060Q110%2042%2098%2032L102%2030Q114%2044%20111%2057M111%2048Q116%2023%20144%2029Q134%2047%20111%2048L138%2031%22%20fill%3D%22%23b28b54%22%2F%3E%3Cpath%20fill%3D%22url(%23red)%22%20d%3D%22M110%2057C71%2035%2058%2079%2083%20111C95%20126%20100%20115%20110%20116S128%20126%20140%20104C161%2064%20140%2042%20110%2057Z%22%2F%3E%3Cpath%20d%3D%22M83%2076Q84%2061%2097%2061%22%20stroke%3D%22%23ffe0bf%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at top,#512139,transparent 66%),#120d17;color:#ffefd5;text-align:center;font:17px Georgia,serif;padding:16px 14px 32px}
+button,a{cursor:pointer;background:none;border:none;font:inherit;color:#f4cc93;text-decoration:none;padding:10px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #ffda8c;outline-offset:1px}
+nav{margin:auto;max-width:1030px;display:flex;align-items:center;justify-content:space-between;font:14px system-ui}
+nav span{letter-spacing:2px;color:#e9b887;font-size:11px;padding:5px}
+h1,h2{font-weight:400;margin:6px 0 10px}h1{font-size:clamp(29px,4.3vw,51px);letter-spacing:-.03em}h2{font-size:30px}
+p{line-height:1.5;margin:0 auto 18px;text-wrap:pretty}
+header p,#guide{font-style:italic;color:#efc8b2;text-wrap:balance}
+main{margin:auto;width:min(100%,1050px,max(715px,calc((100svh - 250px)*1.5)))}
+#view{overflow:auto hidden;scrollbar-width:thin;scrollbar-color:#966341 #381926;border:1px solid #cea468;outline:1px solid #855338;outline-offset:4px;box-shadow:0 14px 44px #0a050baa}
+#scene{min-width:615px;position:relative;aspect-ratio:3/2;overflow:hidden}
+#scene img{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
+.spot{position:absolute;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border-radius:50%}
+.spot:before{content:"✦";display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#351427cc;border:1px solid #ffdb9d;color:#ffe7a3;box-shadow:0 0 12px #ffd091bb;width:24px;height:24px}
+.spot:hover:before,.spot:focus-visible:before{background:#741c36;box-shadow:0 0 18px 5px #ffe9a3}
+#guide{margin:19px auto 8px;font-size:16px}#shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+#shortcuts button{font-size:15px;border-bottom:1px solid #a7825055}
+#shortcuts button:hover{color:white}
+#locked{margin:18vh auto 0;max-width:400px}#locked svg{width:110px}
+dialog{position:fixed;width:min(92vw,464px);max-height:88svh;padding:38px 27px 24px;border:1px solid #e2b782;border-radius:7px;color:#47202b;background:linear-gradient(115deg,#e6c293,#fff2d6 38%,#f5d7b0);outline:1px solid #aa784d;outline-offset:-9px}
+dialog::backdrop{background:#120914c9;backdrop-filter:blur(4px)}
+dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{color:#6f1731}#close{position:absolute;right:9px;top:1px;font-size:24px}
+#page{letter-spacing:3px;font-size:12px}#turn{border:1px solid #9a634a;border-radius:3px}
+#pan{display:none}
+@media(max-width:650px){#pan{display:block;color:#e5bd88;font:12px system-ui;margin:0 0 12px}body{padding-top:8px}header p{font-size:16px;margin-bottom:12px}#shortcuts button{padding:8px 7px}nav{margin-bottom:10px}}
+@media(prefers-reduced-motion:no-preference){.spot:before{animation:spark 3.5s ease-in-out infinite alternate}.spot:nth-child(odd):before{animation-delay:-2s}@keyframes spark{from{opacity:.73}to{opacity:1}}dialog[open]{animation:read .3s ease-out}@keyframes read{from{opacity:0;transform:translateY(10px)}}}
+</style></head><body>
+<nav><a href="./">← Kaf Dağı’na dön</a><span id="number"></span></nav>
+<div id="locked"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="keyBrass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".32" stop-color="#bc772e"/><stop offset=".49" stop-color="#ffe7a1"/><stop offset=".64" stop-color="#b66c28"/><stop offset=".89" stop-color="#e0aa4c"/><stop offset="1" stop-color="#774121"/></linearGradient></defs>
+<g transform="rotate(-8 65 30)" stroke="#6f3c1d" stroke-width="1" fill="url(#keyBrass)">
+<path d="M43 27H120Q126 30 120 33H117V46H111V40H106V45H99V33H43Z"/>
+<path fill-rule="evenodd" d="M18 18C21 4 41 5 42 19Q55 21 52 31Q54 39 42 41C39 55 20 55 18 42C1 41 2 18 18 18ZM22 21C22 9 38 10 38 22Q47 22 47 30Q47 38 38 38C37 49 22 50 22 38C9 38 9 21 22 21Z"/>
+<path d="M18 30Q29 28 30 16Q31 28 43 30Q31 32 30 44Q28 32 18 30Z"/><circle cx="30" cy="30" r="4" fill="#ab2033" stroke="#ffd785"/><path d="M50 23H55V37H50ZM57 25H60V35H57ZM93 25H96V35H93Z"/>
+</g></svg><h1>Kapı kilitli.</h1><p>Onuncu gelişinde anahtarını elmanın altında bulacaksın.</p></div>
+<main hidden>
+<header><h1>Müdavimler Odası</h1><p>Çayını nasıl içtiğini hâlâ bilmiyorum. İki türlü de demledim.</p></header>
+<span id="pan">‹ Odayı sağa sola kaydır ›</span>
+<div id="view"><div id="scene"><img alt="Ay ışığında bir okuma odası. Pencerenin iki yanında bir elma ağacıyla bir teleskop, masada iki fincan ve anahtarlı bir kitap." draggable="false"></div></div>
+<p id="guide">Masadaki kitabı senin için ayırdım.</p><div id="shortcuts"></div>
+</main>
+<dialog id="letter" aria-labelledby="name"><button id="close" aria-label="Kapat">×</button><span id="page"></span><h2 id="name"></h2><p id="story"></p><button id="turn">Sayfayı çevir →</button></dialog>
+<script>
+(()=>{
+ const find=id=>document.getElementById(id);
+ function visits(){try{const n=JSON.parse(localStorage.getItem('dylasa.visits.v1'))?.count;return Number.isSafeInteger(n)?n:0}catch{return 0}}
+ function guard(){if(visits()<10)location.reload()}
+ if(visits()<10)return;
+ window.addEventListener('storage',guard);window.addEventListener('pageshow',guard);
+ find('locked').hidden=true;document.querySelector('main').hidden=false;
+ find('number').textContent=visits()+'. ZİYARET';
+ const frame=find('view');find('scene').querySelector('img').src='kule.webp';
+ frame.scrollLeft=(frame.scrollWidth-frame.clientWidth)/2;
+ const dialog=find('letter'),turn=find('turn');
+ const pieces=[
+ ['Kitap',53,83,19,14,'Onuncu fincan',[
+ 'Katre her akşam pencerenin önüne iki fincan çay koyuyordu. Birini kendisi içiyor, öteki soğuyunca çayı elma ağacının dibine döküyordu.\n\n“Bari şeker atma,” dedi Goo dokuzuncu akşam. “Elmaların dişleri çürüyecek.”',
+ 'Onuncu akşam kapıda bir anahtar döndü. Katre hemen yerinden kalkıp iki fincanı da kaptığı gibi mutfağa koştu.\n\n“Ne yapıyorsun?” diye seslendi Goo ardından. “Geldi işte!”\n\n“Biliyorum!”',
+ 'Biraz sonra elinde üç fincanla döndü.\n\n“İyi ama ben çay içmem ki,” dedi Goo.\n\n“Seninki değil zaten.”\n\nKatre üçüncü fincanı ağacın dibine bıraktı. “Dokuz akşamdır beraber içiyoruz. Şimdi misafir geldi diye ayıp olmasın.”']],
+ ['Elma ağacı',20,24,25,32,'Dalına bağlanmış bir etiket',['Bu ağacın ilk elmasını kimin ısırdığı hususunda iki şahidimiz var.\n\nBiri konuşmuyor. Öteki, şapkasını geri vermediğimiz müddetçe konuşmayacağını söylüyor.']],
+ ['Teleskop',78,42,15,12,'Karşı pencere',['Teleskobun ucunda küçük, sarı bir pencere belirdi. Önünde oturan kız elini kaldırdı.\n\nSen de elini kaldırdın.\n\nKızın arkasındaki duvarda asılı takvimde yarının tarihi yazıyordu.']],
+ ['Çaydanlık',50,67,17,17,'Fincanın altında',['Küçük bir not buldun.\n\n“Şeker, kitaplığın üçüncü rafında. Şiir kitaplarını biraz sola ittir. Ruya sorarsa nerede olduğunu benden öğrenmedin.”']],
+ ['Kitaplık',93,36,13,48,'Üçüncü raf',['Şiir kitaplarının arkasından bir kesme şeker, iki düğme ve katlanmış bir kâğıt çıktı.\n\n“Katre, yerini her değiştirdiğinde bana haber vermek zorunda değilsin.\n\nRuya”']]
+ ];
+ function read(item,index=0){
+   const pages=item[6];
+   find('page').textContent=pages.length===1?'❦':(index+1)+' / '+pages.length;
+   find('name').textContent=item[5];find('story').textContent=pages[index];
+   turn.hidden=pages.length===1;turn.textContent=index===pages.length-1?'Kitabı kapat':'Sayfayı çevir →';
+   turn.onclick=()=>index===pages.length-1?dialog.close():read(item,index+1);
+   if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ }
+ find('close').onclick=()=>dialog.close();
+ for(const item of pieces){
+   const [label,x,y,w,h]=item;
+   const b=document.createElement('button');b.className='spot';b.setAttribute('aria-label',label);b.title=label;
+   b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';b.onclick=()=>read(item);find('scene').append(b);
+   const link=document.createElement('button');link.textContent=label;link.onclick=b.onclick;find('shortcuts').append(link);
+ }
+})();
+</script><script>
+(()=>{
+ function touch(){
+   if(document.visibilityState!=='visible')return;
+   try{const name='dylasa.visits.v1',v=JSON.parse(localStorage.getItem(name));if(v?.count>0){v.last=Date.now();localStorage.setItem(name,JSON.stringify(v))}}catch{}
+ }
+ touch();setInterval(touch,60000);window.addEventListener('pageshow',touch);
+})();
+</script></body></html>

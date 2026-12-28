@@ -169,4 +169,13 @@ find.onclick=()=>{if(score>=5)return;score++;place();if(score===5)reward()};
 $('count').onclick=()=>{if(score===5)reward();else guide.textContent=places[score][2]};
 place();
 $('window').scrollLeft=($('window').scrollWidth-$('window').clientWidth)/2;
+</script><script>
+(()=>{
+ function touch(){
+   if(document.visibilityState!=='visible')return;
+   try{const name='dylasa.visits.v1',v=JSON.parse(localStorage.getItem(name));if(v?.count>0){v.last=Date.now();localStorage.setItem(name,JSON.stringify(v))}}catch{}
+ }
+ touch();setInterval(touch,60000);window.addEventListener('pageshow',touch);
+})();
 </script></body></html>
+
