@@ -185,4 +185,99 @@ $('window').scrollLeft=($('window').scrollWidth-$('window').clientWidth)/2;
  }
  touch();setInterval(touch,60000);window.addEventListener('pageshow',touch);
 })();
-</script><script src="astronomy.js"></script><script src="gece.js"></script></body></html>
+</script>
+<style>
+#ruDeck{left:43.4%;top:52%;width:8%;height:10%;z-index:4}
+#ruDeck svg{width:78%;height:100%;overflow:visible;transform:perspective(120px) rotateX(46deg) rotateZ(-15deg);filter:drop-shadow(0 2px #e0b471) drop-shadow(0 5px #462432) drop-shadow(0 3px 3px #190919)}
+#ruDeck:hover svg{filter:drop-shadow(0 0 6px #ffd690)}
+#ruBody{text-align:center}
+#ruBody p{text-align:center;font-size:17px;line-height:1.45;margin:10px 0}
+#ruBody .voice{font-style:italic;color:#ffd7a8}
+#ruBody .choices{display:flex;margin:24px 0;justify-content:center;gap:4%}
+#ruBody .choices button{width:29%;padding:0;transition:transform .23s}
+#ruBody .choices button:first-child{rotate:-7deg}
+#ruBody .choices button:last-child{rotate:7deg}
+#ruBody .choices button:is(:hover,:focus-visible){transform:translateY(-8px)}
+#ruBody svg{display:block;width:100%;filter:drop-shadow(0 5px 6px #0c040b88)}
+#ruBody .face{margin:auto;width:min(165px,25svh)}
+#ruBody .album{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#ruBody .album button{padding:0}
+#ruBody .album button:disabled{opacity:.35;cursor:default}
+#ruBody small{color:#e8bf90}
+@media(prefers-reduced-motion:no-preference){#ruBody .face{animation:turnRu .55s ease-out}@keyframes turnRu{from{transform:perspective(550px) rotateY(86deg)}to{transform:perspective(550px) rotateY(0)}}}
+</style>
+<script>
+(()=>{
+const cards=[
+['Kalpsiz Ayıcık','Başkalarının söküklerini dikmekten kendi göğsündeki açıklığı unutmuşsun.','İğneyi versene. Oraya elin yetişmez.','M26 31a9 9 0 1 1 8-12Q40 17 46 19a9 9 0 1 1 8 12Q58 50 40 50T26 31M34 32h1m10 0h1M37 39l3 2 3-2M29 48Q11 60 24 66L30 60V73H50V60L56 66Q69 60 51 48M34 57l12 7m-10-8-3 5m9-2-3 6m9-3-3 5'],
+['Çatlak Ayna','Birinin sana yıllar önce söylediği bir şeyi hâlâ kendi sesinden duyuyorsun.','Ona da bir ayna alsak ya.','M40 56a20 25 0 1 1 .1 0M37 56V73H43V56M47 9L34 27L45 32L32 54M44 32L57 23'],
+['Pirinç Anahtar','Sana emanet edilen bir sırrın bugün sahibi gelecek.','Anahtarı ver. Yedeğini nereden bilecek?','M38 34a15 15 0 1 1 6 6L16 68L7 59L12 54L17 59L21 55L16 50ZM53 22a5 5 0 1 1 .1 0'],
+['Yasak Elma','Isırdığın yerden bir başkasının diş izi çıktı. Demek bu kabahati iki kişi paylaşacaksınız.','Benim dişlerim daha küçük.','M40 29C6 7 9 70 32 68Q40 64 48 68C71 70 74 7 40 29M40 29Q40 12 32 9M41 22Q42 6 62 9Q57 23 41 22M23 42Q23 35 29 34'],
+['Yedinci Mum','Dileğini tutmadan evvel kimin doğum gününü kutladığına bir bak.','Goo’nun şapkasını biraz uzağa koyalım.','M30 64V30H50V64M40 30V22C25 21 40 12 41 4Q56 23 40 22M30 45L50 35M30 56L50 46M15 64H65L55 71H25Z'],
+['Siyah İplik','Bir ucunu çekince kimin parmağının sızlayacağını pekâlâ biliyorsun.','Makas mı? Onu niye evde bıraktım sanıyorsun?','M11 66L54 13Q68 0 69 12Q70 17 60 23ZM57 18L63 12M61 15C18 1 9 36 40 43S73 67 40 72'],
+['Sahipsiz Şapka','Bir zamanlar kaybettiğin şey sana bir sarı kurdele fazlasıyla dönecek.','Düğümü çözme. Pek yakışmış.','M20 51L14 14Q40 8 66 14L60 51M20 41Q40 48 60 41M19 48C-3 48 4 66 40 66S83 48 61 48Q40 56 19 48'],
+['Kuzgun','Pencerenin önündeki habercinin gagasında bir mektup var. Zarfı senin el yazınla.','Yine mi kendine mektup yazdın?','M9 71L18 42Q25 21 39 28Q42 5 60 17L73 25L59 26Q57 52 33 57ZM52 19h1M39 34L22 54L42 43M36 57L39 66M29 66H61'],
+['Kilitli Sandık','Bu gece o eski hatırayı yoklamaya gidersen iki kere vur. Belki uyumuştur.','İçeriden üç kere vurursa sakın açma.','M9 35Q9 15 25 15H55Q71 15 71 35V63H9ZM9 35H71M21 16V63M59 16V63M33 32H47V48H33ZM40 38V42'],
+['Son Tren','Peronda birini beklerken kendi trenini kaçırmak üzeresin.','Bavulunu ver. Koşarken ayağına dolanır.','M20 55V21Q40 6 60 21V55ZM26 26H54V40H26ZM40 26V40M27 47h2m22 0h2M29 55L12 73M51 55L68 73M24 62H56M18 68H62'],
+['Müellif','Bugün başına geleceklerin arasına iliştirilmiş boş bir sayfa bulacaksın.','Ben olsam önce kendime güzel bir elbise yazardım.','M10 72L58 19M20 61Q9 23 69 6L60 33L48 36L54 39Q45 56 20 61M33 71H67'],
+['Paltolu Adam','Sokak lambasının altında bekleyen yabancı tek kelime etti. Kabullen.','Kaçıncı kattan baktığını nereden biliyor?','M17 23H63M25 23L29 9H51L55 23M29 24L34 36L20 42L13 71H67L60 42L46 36L51 24M28 39L40 56L52 39M40 56V71'],
+['Kalpler Odası','Bir çekmecenin üzerinde adın yazılı. Bugün içindekini geri isteyebilirsin.','Makbuz sorarlarsa beni çağır.','M40 69Q4 41 11 23Q22 6 40 24Q58 6 69 23Q76 41 40 69ZM40 41a5 5 0 1 0-.1 0L37 50H43Z'],
+['Sarı Kurdele','Çoktan unuttuğun bir iyiliği, hiç ummadığın biri hatırlıyor.','Benimkini de hatırlasa bari.','M35 35Q4 1 8 38T35 45H45Q76 74 72 38T45 35ZM35 35V45L21 69L33 65L40 48L49 71L58 65L45 45V35'],
+['Kara Kitap','İkazı ilk sayfaya yazmışlar. Kapağa dokunmaman gerektiğini artık biliyorsun.','Geçmiş olsun.','M13 15Q40 8 67 15V66Q40 59 13 66ZM20 14V63M43 38C20 11 20 65 43 38S66 65 43 38'],
+['Sokak Lambası','Bu gece birinin eve varana dek ışığı açık bırakmana ihtiyacı var.','Faturayı da o ödesin.','M40 70V44L28 38L23 19H57L52 38L40 44M16 19H64L40 6ZM31 70H49M40 24V33M12 29H6M68 29H74'],
+['İki Düğme','Ayırdığın iki düğmeden biri eksik. Yarın karşına çıkacak paltonun yenine bak.','Çiftini bulursan bana da haber ver.','M30 48a19 19 0 1 1 .1 0M50 70a19 19 0 1 1 .1 0M25 24l10 10m0-10-10 10M45 46l10 10m0-10-10 10'],
+['Kum Saati','Birine biraz daha zaman verdin. Kendi payından düştüklerini söylemişler miydi?','Bir dahakine benimkini deviririz.','M16 10H64M16 70H64M22 10C22 48 58 32 58 70H22C22 32 58 48 58 10ZM27 25H53M27 66L40 58L53 66'],
+['Sessiz Çan','Beklediğin haber gelince ilk kimi arayacağını düşündün?','Hah. Şimdi onu ara.','M14 57Q24 48 24 30A16 16 0 0 1 56 30Q56 48 66 57ZM32 57A8 8 0 0 0 48 57M40 14V7M11 19L5 12M69 19L75 12'],
+['Kırık Taç','Bugün senden bir karar bekliyorlar. Tahtın altında ne sakladıklarını görmeden oturma.','Hele bir eğil de bak.','M16 59L7 22L26 36L40 11L54 36L73 22L64 59ZM16 51H64M40 12L33 39L44 43L37 59'],
+['Kâğıt Kayık','Vaktiyle suya bıraktığın bir mektup karşı kıyıya ulaşmış.','Yazın biraz dağılmış. Ben bile zor okudum.','M6 38L40 13L74 38L61 59H19ZM6 38L40 48L74 38M40 13V48M12 67Q24 62 40 67T68 67'],
+['Siyah Kapı','Bir kapıyı kapatırken öbür tarafta kalmasını istediğin her şeyi say.','Gölgeni de saydın mı?','M16 71V27A24 24 0 0 1 64 27V71ZM25 71V29A15 15 0 0 1 55 29V71M45 45h3M25 33H55'],
+['Desteden Çıkarılan Kart','Kartın arkasında bugünün tarihi ve senin adın var. Mürekkep henüz kurumamış.','Bu kartı desteden çıkardığıma yemin edebilirim.','M7 40Q40 3 73 40Q40 77 7 40ZM40 53a13 13 0 1 1 .1 0M40 34V46M40 6V17M18 13L24 21M62 13L56 21M40 63V74']
+];
+const key='dylasa.ruya.v1',day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+let state={ids:[]};
+function readDeck(){
+ try{const x=JSON.parse(get(key,'null'));if(Array.isArray(x?.ids)&&x.ids.every(i=>Number.isInteger(i)&&i>=0&&i<22)){state=x;state.ids=[...new Set(x.ids)]}}catch{}
+}
+const icon=i=>`<svg viewBox="0 0 100 164" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="96" height="160" rx="7" fill="${i<0?'#411335':['#1e1935','#4c1526','#132d32','#301a32'][i%4]}" stroke="#f3bd75" stroke-width="3"/><g fill="none" stroke="#edbd80"><path d="M8 22Q22 22 22 8H78Q78 22 92 22V142Q78 142 78 156H22Q22 142 8 142Z"/><ellipse cx="50" cy="82" rx="38" ry="54" stroke-dasharray="2 3"/><path d="M10 10l5 5m75-5-5 5M10 154l5-5m75 5-5-5"/><path transform="translate(10 42)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="${i<0?'M40 -5L49 31L75 40L49 49L40 85L31 49L5 40L31 31ZM40 13L40 67M25 40H55M23 23L57 57M23 57L57 23':cards[i][3]}"/></g><g text-anchor="middle" fill="#ffe1a4" font-family="Georgia" font-size="12"><text x="50" y="22">${i<0?'☽':i===22?'0':'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII'.split(' ')[i]}</text><text x="50" y="152">✦</text></g></svg>`;
+const deck=document.createElement('button');
+deck.id='ruDeck';deck.className='hot';deck.setAttribute('aria-label','Ruya’nın Kader Kartları');deck.innerHTML=icon(-1);room.append(deck);
+const body=document.createElement('div');body.id='ruBody';$('copy').after(body);
+function panel(title,html,actions){
+ show('Ruya’nın Kader Kartları',title,'',actions);
+ body.innerHTML=html;card.scrollTop=0;
+}
+card.addEventListener('close',()=>body.replaceChildren());
+const albumButton=()=>['Kader defterim · '+state.ids.length+'/22',album];
+function album(){
+ readDeck();
+ const ids=Array.from({length:22},(_,i)=>i);
+ if(state.ids.length===22)ids.push(22);
+ panel('Kader defterim','<div class="album">'+ids.map(i=>{
+ const found=i===22||state.ids.includes(i);
+ return '<button data-n="'+i+'" '+(found?'':'disabled')+'>'+icon(found?i:-1)+'<small>'+(found?cards[i][0]:'?')+'</small></button>'
+ }).join('')+'</div>',[['Desteye dön',openDeck]]);
+ body.querySelectorAll('button:enabled').forEach(b=>b.onclick=()=>face(+b.dataset.n,true))
+}
+function face(i,history=false,repeat=false){
+ const [title,story,voice]=cards[i],actions=[albumButton()];
+ if(!history&&state.ids.length===22)actions.unshift(['Bir kart daha var…',()=>face(22,true)]);
+ panel(title,'<div class="face">'+icon(i)+'</div><p>'+story+'</p><p class="voice">“'+voice+'”</p>'+(history?'': '<small>'+(get(key,'')!==JSON.stringify(state)?'Tarayıcı kaydetmeye izin vermedi.':repeat?'“Beğenmedin diye kaderini değiştiremem. Yarın gel.”':'Yeni kart yarın gece yarısında.')+'</small>'),actions);
+}
+function openDeck(){
+ readDeck();
+ if(state.date===day()&&state.ids.includes(state.today))return face(state.today,false,true);
+ const pool=cards.slice(0,22).map((_,i)=>i).filter(i=>state.ids.length===22?i!==state.today:!state.ids.includes(i));
+ const choices=Array.from({length:3},()=>pool.length>1?pool.splice(Math.floor(Math.random()*pool.length),1)[0]:pool[0]);
+ panel('Birini seç','<p class="voice">“Önce aklından bir sual geçir. Sesli söyleme, benim de bir tahminim olsun.”</p><div class="choices">'+choices.map((_,i)=>'<button aria-label="'+['Soldaki','Ortadaki','Sağdaki'][i]+' kart">'+icon(-1)+'</button>').join('')+'</div><small>Günde bir kart · Türkiye saatiyle 00.00’da yenilenir.</small>',[albumButton()]);
+ body.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ readDeck();if(state.date===day())return openDeck();
+ const n=choices[i]??choices[0];
+ state.date=day();state.today=n;if(!state.ids.includes(n))state.ids.push(n);
+ save(key,JSON.stringify(state));face(n)
+ });
+}
+deck.onclick=openDeck;
+})();
+</script>
+<script src="astronomy.js"></script><script src="gece.js"></script></body></html>
+
