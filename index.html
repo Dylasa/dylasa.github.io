@@ -71,6 +71,30 @@ h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)
 #paper .signature{max-width:225px;margin:15px 0 0 auto}
 #paper .signature input{background:transparent;border:none;border-bottom:1px solid #986746;border-radius:0;padding:6px 0}
 #paper ::placeholder{color:#765348;opacity:1}
+ 
+#secret{position:relative;letter-spacing:0;margin:26px auto 0;display:flex;align-items:center;justify-content:center;gap:12px}
+#secret::before,#secret::after{content:"";height:1px;width:55px;background:linear-gradient(90deg,transparent,#b98b55)}
+#secret::after{transform:rotate(180deg)}
+#keyhole{display:grid;place-items:center;width:52px;height:56px;background:transparent;border:0;padding:0;margin:0;border-radius:50%;touch-action:manipulation}
+#keyhole:focus-visible{outline:1px solid #ffdda1;outline-offset:2px}
+#keyhole svg{width:31px;opacity:.8}
+#secret.revealed #keyhole svg{opacity:1;filter:drop-shadow(0 0 7px #ffc974aa)}
+#whisper{position:absolute;z-index:6;bottom:calc(100% + 7px);width:min(340px,100%);padding:16px 18px;background:#27121efc;border:1px solid #c3925d;border-radius:6px;box-shadow:0 5px 20px #09040988;color:#ffebd1;font:italic 17px/1.46 Georgia,serif;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0}
+#whisper:after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#27121e;border:solid #c3925d;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+#gooPeek{position:fixed;z-index:5;pointer-events:none;width:clamp(115px,19vw,206px);bottom:-3px;right:0;filter:drop-shadow(-3px -3px 9px #f3ae773b);transform:translateX(112%);visibility:hidden}
+#secret.revealed #gooPeek{visibility:visible;transform:translateX(8%)}
+#secret.revealed #whisper{visibility:visible;opacity:1}
+#gooEyes{transform-origin:86px 117px}
+@media(max-width:730px){#gooPeek{width:min(26vw,108px);bottom:-4px}#whisper{bottom:calc(100% + 9px);padding:13px 14px;font-size:16px}}
+@media(max-width:730px) and (min-width:360px){#whisper{width:calc(100% - 55px);left:0}#whisper:after{left:calc(50% + 27.5px)}}
+@media(prefers-reduced-motion:no-preference){
+ #gooPeek{transition:transform .35s ease-in,visibility 0s .35s}
+ #secret.revealed #gooPeek{transition:transform .64s cubic-bezier(.18,.92,.32,1.12) .12s,visibility 0s}
+ #secret.revealed #gooEyes{animation:peekBlink 180ms 1.18s}
+ #secret.revealed #whisper{animation:whisperIn .3s ease-out}
+ @keyframes peekBlink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.04)}}
+ @keyframes whisperIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
 </style></head>
 <body>
 <div id="air" aria-hidden="true"></div>
@@ -116,7 +140,31 @@ h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)
 <button id="again" type="button">Bir mektup daha yaz</button></div>
 </template>
 </section>
-<footer>☙ ✧ ❧</footer></main>
+<footer id="secret">
+<button type="button" id="keyhole" aria-label="Anahtar deliğinden bak" aria-expanded="false" aria-controls="whisper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="brass" x2=".6" y2="1"><stop stop-color="#ffdf9d"/><stop offset=".5" stop-color="#b17b48"/><stop offset="1" stop-color="#f6ce8a"/></linearGradient></defs><path fill="url(#brass)" stroke="#f7d295" d="M24 2Q28 9 34 9Q32 14 40 19Q36 29 39 36Q31 39 32 46L24 54L16 46Q17 39 9 36Q12 29 8 19Q16 14 14 9Q20 9 24 2Z"/><path fill="#180d14" stroke="#704327" stroke-width="1.6" d="M20 27A7 7 0 1 1 28 27L32 40H16Z"/><path stroke="#664021" stroke-width="2.5" stroke-linecap="round" d="M24 10v.1M24 46v.1"/></svg></button>
+<span id="whisper" role="status">Buraya kadar indiğine göre burnunu sokmaman gereken meselelere karşı hususi bir alakan var.</span>
+<svg xmlns="http://www.w3.org/2000/svg" id="gooPeek" aria-hidden="true" viewBox="0 0 186 246">
+<defs>
+<radialGradient id="fur" cx=".35" cy=".35" r=".75"><stop stop-color="#413339"/><stop offset=".65" stop-color="#251f24"/><stop offset="1" stop-color="#110f14"/></radialGradient>
+<linearGradient id="ribbon" x2="1" y2=".6"><stop stop-color="#ff6543"/><stop offset=".54" stop-color="#d52e26"/><stop offset="1" stop-color="#831021"/></linearGradient>
+</defs>
+<g stroke="#0c080e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-22 102 151)">
+<path fill="url(#fur)" d="M76 159Q43 172 48 206L54 196Q39 239 67 253L126 307L151 210L145 216Q159 184 116 159Z"/>
+<path fill="url(#fur)" d="M62 177Q36 195 52 215L53 207Q65 229 76 192M125 177Q145 183 137 209L133 204Q124 225 114 195"/>
+<g id="gooHead">
+<path fill="#211a20" d="M54 84L45 24Q82 6 133 22L124 84Z"/>
+<path fill="url(#ribbon)" d="M62 18L76 16L79 78H65ZM101 16L116 18L106 77H94Z"/>
+<path fill="url(#ribbon)" d="M51 61Q88 50 127 61L125 72Q85 62 53 73Z"/>
+<ellipse cx="89" cy="81" rx="61" ry="17" fill="#30232a"/>
+<ellipse cx="89" cy="85" rx="55" ry="13" fill="#120e13"/>
+<path fill="url(#fur)" d="M43 103Q49 75 88 74Q128 73 138 106Q155 117 152 133L143 123Q151 144 139 157L139 145Q132 176 107 176L114 171Q89 184 62 171L66 176Q41 172 39 146L34 157Q27 136 38 120L27 129Q28 110 43 103Z"/>
+<path fill="none" stroke="#504049" stroke-width="1.7" d="M36 117Q46 106 48 101M45 122Q38 130 40 139M54 93Q61 82 72 81M127 134Q133 141 129 148M140 113Q152 120 151 127M58 29Q77 22 90 24"/>
+<g id="gooEyes" fill="#fffdf7" stroke-width="2"><ellipse cx="67" cy="117" rx="13.5" ry="22"/><ellipse cx="104" cy="117" rx="13.5" ry="22"/></g>
+</g>
+<g fill="url(#ribbon)"><path d="M91 171C65 151 60 153 62 176S66 196 91 181C117 198 124 197 122 173S113 153 91 171Z"/><path d="M78 171L88 175L78 177M104 170L96 175L103 177"/><ellipse cx="91" cy="175" rx="7" ry="8"/></g>
+</g></g></svg>
+</footer></main>
 <script type="application/json" id="data">{"bio":"Kaf Dağı'nın Ardına Hoş geldin..","items":[[0,"Kitappad","https://www.kitappad.com/dylasa"],[0,"Kitaptik","https://kitaptik.com/dylasa"],[0,"Wattpad","https://www.wattpad.com/user/TimelessBloomingBud"],[0,"Tabelasızlar",""],[2,"YouTube","https://www.youtube.com/@dylasa"],[2,"Instagram","https://www.instagram.com/dylasa.art/"],[1,"Katre’nin Tuhaf Meseleleri",""],[1,"Kuzgunlar Çağırdığında",""],[1,"Eksi Sonsuz",""],[1,"Aynadan Öte",""],[1,"Kelimelerin Otopsisi",""]]}</script>
 <script>
 const $=s=>document.querySelector(s),data=JSON.parse($('#data').textContent),local=location.protocol==='file:'||location.protocol==='content:',sections=['PROFİLLERİM','KİTAPLIĞIM','SOSYAL MEDYA'];
@@ -151,7 +199,7 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
 </script><script>
@@ -238,5 +286,28 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
      clearTimeout(timer);btn.disabled=pen.readOnly=note.readOnly=false;btn.textContent='Mektubu gönder';
    }
  };
+})();
+</script><script>
+(()=>{
+ const box=document.getElementById('secret'),key=document.getElementById('keyhole');
+ function reveal(on){
+   box.classList.toggle('revealed',on);
+   key.setAttribute('aria-expanded',String(on));
+ }
+ let lastPointer='';
+ key.addEventListener('pointerdown',e=>lastPointer=e.pointerType);
+ key.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')reveal(true)});
+ key.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')reveal(false)});
+ key.addEventListener('focus',()=>{if(lastPointer!=='touch'&&key.matches(':focus-visible'))reveal(true)});
+ key.addEventListener('blur',()=>{lastPointer='';reveal(false)});
+ key.addEventListener('click',e=>{
+   if(e.detail===0||(e.pointerType||lastPointer)==='mouse')reveal(true);
+   else reveal(!box.classList.contains('revealed'));
+ });
+ document.addEventListener('pointerdown',e=>{if(!key.contains(e.target))reveal(false)},{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')reveal(false)});
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)reveal(false);
+ }).observe(key);
 })();
 </script></body></html>
