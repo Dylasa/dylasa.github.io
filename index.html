@@ -95,8 +95,95 @@ h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)
  @keyframes peekBlink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.04)}}
  @keyframes whisperIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 }
+
+#music{position:absolute;right:clamp(17px,4vw,52px);top:18px;z-index:12;text-align:center}
+#music button{cursor:pointer;color:#ffe1af;margin:0}
+#musicIcon{display:block;background:none;border:0;padding:2px;margin-left:auto!important;filter:drop-shadow(0 3px 5px #14040b88)}
+#musicIcon svg{width:clamp(48px,10vw,66px);height:auto}
+#musicIcon:hover,#music.playing #musicIcon{filter:drop-shadow(0 0 7px #ffbd6680)}
+#musicPanel{position:absolute;right:0;top:calc(100% + 7px);width:min(304px,calc(100vw - 40px));max-height:calc(100dvh - 108px);overflow:auto;background:radial-gradient(ellipse at 50% 25%,#602139,#260f1c 75%);border:1px solid #d6a26b;outline:1px solid #a9724e88;outline-offset:-6px;border-radius:14px;box-shadow:0 12px 42px #090309cc;padding:19px 22px 22px}
+#musicPanel h3{font:normal 23px Georgia,serif;color:#ffe4ba;margin:5px 0 0}
+#music #dismissMusic{position:absolute;top:6px;right:7px;border:0;background:none;font-size:23px;width:39px;height:39px;padding:0}
+#music #turn{display:block;background:none;border:0;padding:0;margin:6px auto}
+#turn svg{height:auto;width:min(170px,48vw)}
+#music #playTune{width:100%;background:linear-gradient(120deg,#862943,#551528);min-height:43px;font:17px Georgia;border:1px solid #ce935e}
+#music label{display:flex;gap:10px;align-items:center;color:#f7daaf;font:15px Georgia;margin:11px 0 0}
+#music input{min-width:0;flex:1;padding:0;margin:0;accent-color:#e9b676;cursor:pointer;height:34px}
+#music output{min-width:45px;text-align:right;color:inherit;font:14px Georgia}
+#musicStatus{display:block;font:italic 15px/1.3 Georgia;color:#ffdeb4;min-height:20px;margin:0 auto 10px}
+#music :focus-visible{outline:2px solid #ffe9be;outline-offset:2px}
+#music .dancer,#music .windKey{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ #music .dancer{animation:pirouette 3.6s linear infinite paused}
+ #music.playing .dancer{animation-play-state:running}
+ #music.winding .windKey{animation:turnKey .39s ease-in-out 2}
+ @keyframes pirouette{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+ @keyframes turnKey{0%{transform:rotateX(0)}100%{transform:rotateX(360deg)}}
+}
 </style></head>
 <body>
+<aside id="music" aria-label="Müzik kutusu">
+<button type="button" id="musicIcon" aria-label="Müzik kutusu" aria-controls="musicPanel" aria-expanded="false" title="Müzik kutusu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 184" aria-hidden="true">
+<defs>
+<linearGradient id="minigilt"><stop stop-color="#a9602e"/><stop offset=".28" stop-color="#fff2be"/><stop offset=".65" stop-color="#d9964e"/><stop offset="1" stop-color="#ffe2a2"/></linearGradient>
+<linearGradient id="minivelvet"><stop stop-color="#4d1025"/><stop offset=".35" stop-color="#ac3650"/><stop offset=".88" stop-color="#570a21"/><stop offset="1" stop-color="#340919"/></linearGradient>
+<radialGradient id="miniglass"><stop stop-color="#894254"/><stop offset="1" stop-color="#341524"/></radialGradient>
+</defs>
+<g stroke="url(#minigilt)" stroke-width="3">
+<ellipse cx="87" cy="67" rx="57" ry="59" fill="url(#minivelvet)"/>
+<ellipse cx="87" cy="67" rx="50" ry="52" fill="url(#miniglass)" stroke-width="1.6"/>
+<path d="M44 65Q47 34 73 26M128 62Q126 46 113 35" fill="none" opacity=".5"/>
+<path fill="url(#minivelvet)" d="M22 126V151C24 180 150 180 152 151V126Z"/>
+<ellipse cx="87" cy="126" rx="65" ry="21" fill="#52162b"/>
+<ellipse cx="87" cy="125" rx="54" ry="15" fill="url(#miniglass)" stroke-width="1"/>
+<ellipse cx="87" cy="125" rx="23" ry="5" fill="#9c5d41"/>
+<path d="M23 145C26 173 148 173 151 145M29 139C56 156 119 156 145 139" fill="none" stroke-width="1.5"/>
+</g>
+<g fill="url(#minigilt)"><path d="M36 162q-4 19 14 4M138 162q4 19-14 4M87 139l9 11-9 12-9-12Z"/><circle cx="87" cy="150" r="4" fill="#960d24"/>
+<path d="M55 52q1 8 6 9-5 1-6 9-1-8-6-9 5-1 6-9M119 73q1 7 5 8-4 1-5 8-1-7-5-8 4-1 5-8M87 0l6 8-6 7-6-7Z"/></g>
+<g class="windKey" stroke="#f7cb82" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M154 135h21M174 135C148 111 201 108 180 132L174 135C150 160 202 161 180 138Z"/></g>
+<g class="dancer" fill="#ffebcf">
+<path d="M80 81Q83 107 87 125Q92 125 90 115L90 85L114 64Q120 55 115 57L86 77Z"/>
+<path d="M85 53L85 46Q77 43 79 36Q83 26 92 32L96 41L92 42L90 47L88 47L90 53Q113 35 91 23Q118 33 95 57L90 65H82L77 56Q54 31 89 22Q62 34 85 53"/>
+<path fill="#552032" stroke="#f6c287" stroke-width="1.4" d="M79 43Q72 30 85 29Q93 29 94 34Q86 32 84 39Z"/><circle cx="76" cy="31" r="5.5" fill="#56202c" stroke="#ffd58a" stroke-width="1.6"/>
+<path fill="#ee939e" stroke="#ffe6c1" stroke-width="1.5" d="M78 51L87 56L95 51L90 67Q111 70 119 85Q91 95 54 85Q61 71 82 67Z"/>
+<path stroke="#fff1d4" stroke-width="1.8" fill="none" d="M83 68L66 87M87 68L79 89M88 69L93 89M90 68L107 87M82 65H91"/>
+</g></svg></button>
+<div id="musicPanel" hidden>
+<button type="button" id="dismissMusic" aria-label="Paneli kapat">×</button>
+<h3>Müzik kutusu</h3>
+<button id="turn" type="button" aria-label="Kutuyu kur ve baştan çal" title="Anahtarı çevir"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 184" aria-hidden="true">
+<defs>
+<linearGradient id="gilt"><stop stop-color="#a9602e"/><stop offset=".28" stop-color="#fff2be"/><stop offset=".65" stop-color="#d9964e"/><stop offset="1" stop-color="#ffe2a2"/></linearGradient>
+<linearGradient id="velvet"><stop stop-color="#4d1025"/><stop offset=".35" stop-color="#ac3650"/><stop offset=".88" stop-color="#570a21"/><stop offset="1" stop-color="#340919"/></linearGradient>
+<radialGradient id="glass"><stop stop-color="#894254"/><stop offset="1" stop-color="#341524"/></radialGradient>
+</defs>
+<g stroke="url(#gilt)" stroke-width="3">
+<ellipse cx="87" cy="67" rx="57" ry="59" fill="url(#velvet)"/>
+<ellipse cx="87" cy="67" rx="50" ry="52" fill="url(#glass)" stroke-width="1.6"/>
+<path d="M44 65Q47 34 73 26M128 62Q126 46 113 35" fill="none" opacity=".5"/>
+<path fill="url(#velvet)" d="M22 126V151C24 180 150 180 152 151V126Z"/>
+<ellipse cx="87" cy="126" rx="65" ry="21" fill="#52162b"/>
+<ellipse cx="87" cy="125" rx="54" ry="15" fill="url(#glass)" stroke-width="1"/>
+<ellipse cx="87" cy="125" rx="23" ry="5" fill="#9c5d41"/>
+<path d="M23 145C26 173 148 173 151 145M29 139C56 156 119 156 145 139" fill="none" stroke-width="1.5"/>
+</g>
+<g fill="url(#gilt)"><path d="M36 162q-4 19 14 4M138 162q4 19-14 4M87 139l9 11-9 12-9-12Z"/><circle cx="87" cy="150" r="4" fill="#960d24"/>
+<path d="M55 52q1 8 6 9-5 1-6 9-1-8-6-9 5-1 6-9M119 73q1 7 5 8-4 1-5 8-1-7-5-8 4-1 5-8M87 0l6 8-6 7-6-7Z"/></g>
+<g class="windKey" stroke="#f7cb82" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M154 135h21M174 135C148 111 201 108 180 132L174 135C150 160 202 161 180 138Z"/></g>
+<g class="dancer" fill="#ffebcf">
+<path d="M80 81Q83 107 87 125Q92 125 90 115L90 85L114 64Q120 55 115 57L86 77Z"/>
+<path d="M85 53L85 46Q77 43 79 36Q83 26 92 32L96 41L92 42L90 47L88 47L90 53Q113 35 91 23Q118 33 95 57L90 65H82L77 56Q54 31 89 22Q62 34 85 53"/>
+<path fill="#552032" stroke="#f6c287" stroke-width="1.4" d="M79 43Q72 30 85 29Q93 29 94 34Q86 32 84 39Z"/><circle cx="76" cy="31" r="5.5" fill="#56202c" stroke="#ffd58a" stroke-width="1.6"/>
+<path fill="#ee939e" stroke="#ffe6c1" stroke-width="1.5" d="M78 51L87 56L95 51L90 67Q111 70 119 85Q91 95 54 85Q61 71 82 67Z"/>
+<path stroke="#fff1d4" stroke-width="1.8" fill="none" d="M83 68L66 87M87 68L79 89M88 69L93 89M90 68L107 87M82 65H91"/>
+</g></svg></button>
+<span role="status" id="musicStatus">Anahtarı çevir.</span>
+<button type="button" id="playTune">Kur ve çal</button>
+<label for="loudness">Ses<input id="loudness" type="range" min="0" max="100" value="42" step="1"><output id="level" for="loudness">%42</output></label>
+</div></aside>
 <div id="air" aria-hidden="true"></div>
 <main>
 <svg aria-hidden="true" viewBox="0 0 220 145">
@@ -199,7 +286,7 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#music').className='';doc.querySelector('#musicPanel').hidden=true;doc.querySelector('#musicIcon').setAttribute('aria-expanded','false');doc.querySelector('#musicIcon').setAttribute('aria-label','Müzik kutusu');doc.querySelector('#musicStatus').textContent='Anahtarı çevir.';doc.querySelector('#playTune').textContent='Kur ve çal';doc.querySelector('#turn').disabled=doc.querySelector('#playTune').disabled=false;doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
 </script><script>
@@ -309,5 +396,72 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
    if(!entry.isIntersecting)reveal(false);
  }).observe(key);
+})();
+</script><script>
+(()=>{
+ const id=x=>document.getElementById(x);
+ const box=id('music'),icon=id('musicIcon'),panel=id('musicPanel'),play=id('playTune'),wind=id('turn'),slider=id('loudness'),hint=id('musicStatus');
+ let ctx,gain,clip,voice,start=0,offset=0,busy=false;
+ function panelState(open){
+   panel.hidden=!open;
+   icon.setAttribute('aria-expanded',String(open));
+ }
+ icon.onclick=()=>panelState(panel.hidden);
+ id('dismissMusic').onclick=()=>{panelState(false);icon.focus()};
+ document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))panelState(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panelState(false);icon.focus()}});
+ try{const v=localStorage.getItem('dylasa.volume');if(v!==null&&Number.isFinite(+v))slider.value=v}catch{}
+ function volume(){
+   const value=Number(slider.value);
+   id('level').textContent='%'+value;
+   if(gain)gain.gain.setTargetAtTime(value/100,ctx.currentTime,.018);
+ }
+ slider.oninput=()=>{volume();try{localStorage.setItem('dylasa.volume',slider.value)}catch{}};
+ volume();
+ function state(message,label){
+   hint.textContent=message;
+   play.textContent=label;
+   box.classList.toggle('playing',!!voice);
+   icon.setAttribute('aria-label',voice?'Müzik kutusu çalıyor, denetimleri aç':'Müzik kutusu');
+ }
+ function stopVoice(){
+   if(!voice)return;
+   voice.onended=null;voice.stop();voice.disconnect();voice=null;
+ }
+ async function begin(rewind){
+   if(busy)return;
+   busy=true;
+   try{
+     if(!ctx){
+       const AudioEngine=window.AudioContext||window.webkitAudioContext;
+       ctx=new AudioEngine();
+       gain=ctx.createGain();gain.gain.value=Number(slider.value)/100;gain.connect(ctx.destination);
+     }
+     if(rewind){stopVoice();offset=0;box.classList.remove('winding');void box.offsetWidth;box.classList.add('winding')}
+     const ready=ctx.resume();
+     state(rewind?'Kuruluyor…':'Devam ediyor…','Bir an…');
+     play.disabled=wind.disabled=true;
+     await ready;
+     if(!clip){
+       const url=location.protocol==='https:'?new URL('balerin.mp3',location.href):'https://dylasa.github.io/balerin.mp3';
+       const res=await fetch(url);
+       if(!res.ok)throw Error();
+       clip=await ctx.decodeAudioData(await res.arrayBuffer());
+     }
+     const source=ctx.createBufferSource();
+     source.buffer=clip;source.connect(gain);
+     source.onended=()=>{if(voice!==source)return;source.disconnect();voice=null;offset=0;state('Kutu durdu.','Yeniden kur')};
+     start=ctx.currentTime;source.start(0,offset);voice=source;
+     state('Kaf Dağı Valsi','Duraklat');
+   }catch{stopVoice();offset=0;state('Melodi yüklenemedi.','Tekrar dene')}
+   finally{busy=false;play.disabled=wind.disabled=false}
+ }
+ wind.onclick=()=>begin(true);
+ play.onclick=()=>{
+   if(busy)return;
+   if(!voice)return begin(!offset);
+   offset=Math.min(clip.duration,offset+ctx.currentTime-start);
+   stopVoice();state('Duraklatıldı','Devam et');
+ };
 })();
 </script></body></html>
