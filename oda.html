@@ -47,7 +47,7 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 #katreFrame{position:absolute;pointer-events:none;left:36.22%;top:11.48%;width:7.68%;height:16.62%;border-radius:7%;object-fit:cover;box-shadow:0 0 2px #170c08}
 #portraitLarge{width:min(58%,185px);height:auto;margin:0 auto 14px;border:2px solid #be905c;outline:1px solid #5b3024;outline-offset:3px}
 #portraitLarge:not([hidden]){display:block}
-</style></head>
+</style><link rel="stylesheet" href="gece.css"></head>
 <body>
 <nav><a href="./">← Kaf Dağı’na dön</a><div><button id="mute" aria-pressed="false">Ses açık</button><input id="volume" aria-label="Ses seviyesi" type="range" value="42" min="0" max="100"></div></nav>
 <header><h1>Müellifin Yasaklı Odası</h1><p>“Şimdi söyle bakalım, sana o elmayı ısırabileceğini kim söyledi?”</p></header>
@@ -58,14 +58,19 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 <span class="inscription">Henüz<br>yazılmadı.</span><span class="warning">DOKUNMA!</span>
 <button id="find" aria-label="Goo’yu yakala"><svg xmlns="http://www.w3.org/2000/svg" id="gooPeek" aria-hidden="true" viewBox="0 0 186 246">
 <defs>
-<radialGradient id="fur" cx=".35" cy=".35" r=".75"><stop stop-color="#413339"/><stop offset=".65" stop-color="#251f24"/><stop offset="1" stop-color="#110f14"/></radialGradient>
+<radialGradient id="wickHalo"><stop stop-color="#ffd56b"/><stop offset="1" stop-color="#ff7810" stop-opacity="0"/></radialGradient><radialGradient id="fur" cx=".35" cy=".35" r=".75"><stop stop-color="#413339"/><stop offset=".65" stop-color="#251f24"/><stop offset="1" stop-color="#110f14"/></radialGradient>
 <linearGradient id="ribbon" x2="1" y2=".6"><stop stop-color="#ff6543"/><stop offset=".54" stop-color="#d52e26"/><stop offset="1" stop-color="#831021"/></linearGradient>
 </defs>
 <g stroke="#0c080e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
 <g transform="rotate(-22 102 151)">
 <path fill="url(#fur)" d="M76 159Q43 172 48 206L54 196Q39 239 67 253L126 307L151 210L145 216Q159 184 116 159Z"/>
 <path fill="url(#fur)" d="M62 177Q36 195 52 215L53 207Q65 229 76 192M125 177Q145 183 137 209L133 204Q124 225 114 195"/>
-<g id="gooHead">
+<g id="gooHead"><g class="birthLight" transform="translate(87 17) rotate(16)">
+<ellipse cy="-44" rx="27" ry="27" fill="url(#wickHalo)" stroke="none"/>
+<path d="M-6 0V-30H6V0Z" fill="#ffe7cb" stroke="#581d25" stroke-width="1.5"/>
+<path d="M-5-3L5-10M-5-14L5-21M-5-25L1-29" stroke="#dd3544" stroke-width="4"/>
+<path d="M0-31V-39" stroke="#4b2118" stroke-width="2"/>
+<g class="wick"><path d="M0-36C-13-38-5-50 1-59C0-49 15-39 0-36Z" fill="#ffb432" stroke="#ffda59" stroke-width="1.4"/><path d="M0-36Q-6-38 0-49Q7-37 0-36" fill="#fffee2" stroke="none"/></g></g>
 <path fill="#211a20" d="M54 84L45 24Q82 6 133 22L124 84Z"/>
 <path fill="url(#ribbon)" d="M62 18L76 16L79 78H65ZM101 16L116 18L106 77H94Z"/>
 <path fill="url(#ribbon)" d="M51 61Q88 50 127 61L125 72Q85 62 53 73Z"/>
@@ -78,7 +83,7 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 <g fill="url(#ribbon)"><path d="M91 171C65 151 60 153 62 176S66 196 91 181C117 198 124 197 122 173S113 153 91 171Z"/><path d="M78 171L88 175L78 177M104 170L96 175L103 177"/><ellipse cx="91" cy="175" rx="7" ry="8"/></g>
 </g></g></svg></button></div></div>
 <div class="tools"><button id="clues" aria-pressed="false">✧ İpuçları</button><button id="gram">▷ Gramofon</button><button id="count">Goo · 0/5</button></div>
-<p id="guide" role="status">Eşyalara dokun. Goo’yu beş kez bulursan sana bir şey göstereceğim.</p>
+<span id="phaseNote"></span><p id="guide" role="status">Eşyalara dokun. Goo’yu beş kez bulursan sana bir şey göstereceğim.</p>
 </main>
 <dialog id="card" aria-labelledby="heading"><button id="dismiss" aria-label="Kapat">×</button><div id="kicker"></div><h2 id="heading"></h2><img id="portraitLarge" src="katre.webp" alt="Katre" hidden><p id="copy"></p><div id="actions"></div></dialog>
 <script>
@@ -180,4 +185,4 @@ $('window').scrollLeft=($('window').scrollWidth-$('window').clientWidth)/2;
  }
  touch();setInterval(touch,60000);window.addEventListener('pageshow',touch);
 })();
-</script></body></html>
+</script><script src="astronomy.js"></script><script src="gece.js"></script></body></html>

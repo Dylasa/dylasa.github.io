@@ -1,0 +1,18 @@
+.birthLight{display:none}.thursday .birthLight{display:inline}.thursday #gooPeek{overflow:visible}
+#nightCall{margin:0 auto 32px}#nightCall:not([hidden])+#bio{display:none}
+#courier{background:none;border:none;font:italic 18px/1.45 Georgia;color:#fce6c9;padding:0;margin:0}
+#courier svg{width:132px;margin:0 auto 6px;overflow:visible}
+#nightSlip{background:#f9e1b9;color:#512132;max-width:340px;padding:14px 16px;margin:14px auto 0;border:4px double #965c39;font-size:16px}
+#nightSlip small{display:inline-block;margin-top:7px;font:12px Georgia;letter-spacing:1px}
+#scene .skyLayer{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:1;overflow:hidden}
+#phaseNote{display:block;color:#ebc797;font:italic 15px Georgia;margin:14px auto 8px;text-align:center}
+#scene .shade{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.wick{transform-origin:0 -36px;animation:flick .65s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:skewX(-4deg) scaleY(.94)}70%{transform:skewX(3deg) scaleY(1.08)}}
+.lan{transform-origin:26px 55px;animation:lantern 2.7s ease-in-out infinite alternate}
+@keyframes lantern{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+}
+#scene:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 55% 20%,#fff7e820,transparent 66%);mix-blend-mode:screen;opacity:var(--moonlight,0)}
+#scene .spot{z-index:4}
+@media(max-width:730px){.thursday #whisper{width:min(340px,calc(100% - 95px));left:max(0px,calc(50% - 217.5px))}.thursday #whisper:after{left:calc(50% + 47.5px)}}

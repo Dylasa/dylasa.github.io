@@ -137,7 +137,7 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 #brass:focus-visible{outline:1px solid #e3b479}
 @media(prefers-reduced-motion:no-preference){#brass:not([hidden]) svg{animation:gift .95s ease-out}@keyframes gift{from{transform:translateY(-14px) rotate(-28deg);opacity:0}70%{transform:rotate(8deg)}}}
 #brass.gold svg{filter:brightness(1.24) saturate(1.35) drop-shadow(0 0 8px #ffcb55aa)}#brass.gold stop{stop-color:#ffd345}#brass.gold stop:nth-child(odd){stop-color:#fff5aa}#brass.gold span{color:#ffdd77}
-</style></head>
+</style><link rel="stylesheet" href="gece.css"></head>
 <body>
 <aside id="music" aria-label="Müzik kutusu">
 <button type="button" id="musicIcon" aria-label="Müzik kutusu" aria-controls="musicPanel" aria-expanded="false" title="Müzik kutusu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 184" aria-hidden="true">
@@ -225,7 +225,16 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 <use href="#letterA" x="84"/>
 <path d="M338 80C371 42 397 74 358 86C322 98 245 95 195 112C232 96 319 97 358 84C391 74 373 45 338 80Z"/>
 </g></g>
-<g fill="#f1b97c"><path d="M165 23q1 8 7 9q-6 1-7 9q-1-8-7-9q6-1 7-9M371 38q1 7 6 8q-5 1-6 8q-1-7-6-8q5-1 6-8"/><circle cx="360" cy="37" r="1.6"/><circle cx="174" cy="21" r="1.4"/></g></svg></h1><p id="bio"></p><a id="brass" href="mudavimler.html" hidden aria-label="Pirinç anahtarla Müdavimler Odası’nı aç"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<g fill="#f1b97c"><path d="M165 23q1 8 7 9q-6 1-7 9q-1-8-7-9q6-1 7-9M371 38q1 7 6 8q-5 1-6 8q-1-7-6-8q5-1 6-8"/><circle cx="360" cy="37" r="1.6"/><circle cx="174" cy="21" r="1.4"/></g></svg></h1><div id="nightCall" hidden><button id="courier" type="button" aria-label="Gece ziyaretçisinin zarfını aç" aria-expanded="false" aria-controls="nightSlip">
+<svg viewBox="0 0 158 121" aria-hidden="true"><defs><radialGradient id="aura"><stop stop-color="#ffcc7d" stop-opacity=".79"/><stop offset="1" stop-color="#e05a15" stop-opacity="0"/></radialGradient><linearGradient id="cloak"><stop stop-color="#593145"/><stop offset=".5" stop-color="#180f22"/><stop offset="1" stop-color="#100e1a"/></linearGradient></defs>
+<circle cx="77" cy="52" r="47" fill="#f2d29a"/><circle cx="77" cy="52" r="43" fill="#eec891" stroke="#a86849"/><path d="M9 109H149M21 113H137" stroke="#c89365"/>
+<g fill="url(#cloak)" stroke="#260e20" stroke-width="1.8"><path d="M33 106L48 68L62 54Q44 37 74 15L87 10L84 17Q107 36 91 54L105 65L129 106Z"/><path d="M56 102L65 60L101 103M74 52L70 107L115 105Z"/></g>
+<path d="M60 44Q73 15 91 43Q78 75 60 44" fill="#100c18"/><path d="M65 45L71 46M79 46L85 44" stroke="#ffe19d" stroke-width="1.5"/>
+<path d="M46 68L29 54L26 60L46 83M92 74L112 62L116 70L97 87" stroke="#412033" stroke-width="2" fill="#1e1321"/>
+<g class="lan"><circle cx="26" cy="78" r="36" fill="url(#aura)"/><path d="M20 69Q26 44 32 69L35 86H17Z" fill="#ffd675" stroke="#6e3523" stroke-width="2"/><path d="M14 69L26 61L38 69ZM15 89H37L33 85H19Z" fill="#512536"/><path d="M26 70V85" stroke="#a95323"/></g>
+<g transform="rotate(-12 114 64)"><path d="M97 53H133V76H97Z" fill="#ffdfa7"/><path d="M97 53L115 67L133 53" fill="none" stroke="#995b36"/><circle cx="115" cy="66" r="4" fill="#9c1c29"/></g></svg>
+<span id="midHello">Geç kaldın. Kapıda biri seni bekliyor.</span></button>
+<p id="nightSlip" hidden>“Sokağın başındaki lambayı bu gece söndürme. Eve dönecek bir gölgem daha var.”<br><small>Zihnimde Saklı Sandıklarım</small></p></div><p id="bio"></p><a id="brass" href="mudavimler.html" hidden aria-label="Pirinç anahtarla Müdavimler Odası’nı aç"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="keyBrass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".32" stop-color="#bc772e"/><stop offset=".49" stop-color="#ffe7a1"/><stop offset=".64" stop-color="#b66c28"/><stop offset=".89" stop-color="#e0aa4c"/><stop offset="1" stop-color="#774121"/></linearGradient></defs>
 <g transform="rotate(-8 65 30)" stroke="#6f3c1d" stroke-width="1" fill="url(#keyBrass)">
 <path d="M43 27H120Q126 30 120 33H117V46H111V40H106V45H99V33H43Z"/>
@@ -255,14 +264,19 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 <span id="whisper" role="status">Buraya kadar indiğine göre burnunu sokmaman gereken meselelere karşı hususi bir alakan var.</span>
 <svg xmlns="http://www.w3.org/2000/svg" id="gooPeek" aria-hidden="true" viewBox="0 0 186 246">
 <defs>
-<radialGradient id="fur" cx=".35" cy=".35" r=".75"><stop stop-color="#413339"/><stop offset=".65" stop-color="#251f24"/><stop offset="1" stop-color="#110f14"/></radialGradient>
+<radialGradient id="wickHalo"><stop stop-color="#ffd56b"/><stop offset="1" stop-color="#ff7810" stop-opacity="0"/></radialGradient><radialGradient id="fur" cx=".35" cy=".35" r=".75"><stop stop-color="#413339"/><stop offset=".65" stop-color="#251f24"/><stop offset="1" stop-color="#110f14"/></radialGradient>
 <linearGradient id="ribbon" x2="1" y2=".6"><stop stop-color="#ff6543"/><stop offset=".54" stop-color="#d52e26"/><stop offset="1" stop-color="#831021"/></linearGradient>
 </defs>
 <g stroke="#0c080e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
 <g transform="rotate(-22 102 151)">
 <path fill="url(#fur)" d="M76 159Q43 172 48 206L54 196Q39 239 67 253L126 307L151 210L145 216Q159 184 116 159Z"/>
 <path fill="url(#fur)" d="M62 177Q36 195 52 215L53 207Q65 229 76 192M125 177Q145 183 137 209L133 204Q124 225 114 195"/>
-<g id="gooHead">
+<g id="gooHead"><g class="birthLight" transform="translate(87 17) rotate(16)">
+<ellipse cy="-44" rx="27" ry="27" fill="url(#wickHalo)" stroke="none"/>
+<path d="M-6 0V-30H6V0Z" fill="#ffe7cb" stroke="#581d25" stroke-width="1.5"/>
+<path d="M-5-3L5-10M-5-14L5-21M-5-25L1-29" stroke="#dd3544" stroke-width="4"/>
+<path d="M0-31V-39" stroke="#4b2118" stroke-width="2"/>
+<g class="wick"><path d="M0-36C-13-38-5-50 1-59C0-49 15-39 0-36Z" fill="#ffb432" stroke="#ffda59" stroke-width="1.4"/><path d="M0-36Q-6-38 0-49Q7-37 0-36" fill="#fffee2" stroke="none"/></g></g>
 <path fill="#211a20" d="M54 84L45 24Q82 6 133 22L124 84Z"/>
 <path fill="url(#ribbon)" d="M62 18L76 16L79 78H65ZM101 16L116 18L106 77H94Z"/>
 <path fill="url(#ribbon)" d="M51 61Q88 50 127 61L125 72Q85 62 53 73Z"/>
@@ -309,7 +323,7 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#brass').hidden=true;doc.querySelector('#bio').textContent=data.bio;doc.querySelector('#music').className='';doc.querySelector('#musicPanel').hidden=true;doc.querySelector('#musicIcon').setAttribute('aria-expanded','false');doc.querySelector('#musicIcon').setAttribute('aria-label','Müzik kutusu');doc.querySelector('#musicStatus').textContent='Anahtarı çevir.';doc.querySelector('#playTune').textContent='Kur ve çal';doc.querySelector('#turn').disabled=doc.querySelector('#playTune').disabled=false;doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.classList.remove('thursday');doc.querySelector('#nightCall').hidden=true;doc.querySelector('#nightSlip').hidden=true;doc.querySelector('#courier').setAttribute('aria-expanded','false');doc.querySelector('#brass').hidden=true;doc.querySelector('#bio').textContent=data.bio;doc.querySelector('#music').className='';doc.querySelector('#musicPanel').hidden=true;doc.querySelector('#musicIcon').setAttribute('aria-expanded','false');doc.querySelector('#musicIcon').setAttribute('aria-label','Müzik kutusu');doc.querySelector('#musicStatus').textContent='Anahtarı çevir.';doc.querySelector('#playTune').textContent='Kur ve çal';doc.querySelector('#turn').disabled=doc.querySelector('#playTune').disabled=false;doc.querySelector('#secret').classList.remove('revealed');doc.querySelector('#keyhole').setAttribute('aria-expanded','false');doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
 </script><script>
@@ -560,4 +574,4 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  window.addEventListener('storage',e=>{if(e.key===name||e.key==='dylasa.gold.v1'||e.key===null)paint(read().count)});
  setInterval(()=>{if(started)record(false)},60000);
 })();
-</script></body></html>
+</script><script src="gece.js"></script></body></html>

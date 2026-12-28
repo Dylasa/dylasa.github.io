@@ -37,7 +37,7 @@ dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{colo
 #goldNote svg{width:130px;filter:brightness(1.18) saturate(1.4) drop-shadow(0 3px 5px #a86c24aa)}
 #cancelGate{position:absolute;right:9px;top:2px;font-size:25px}
 #number.author{color:#ffdc7a}
-</style></head><body>
+</style><link rel="stylesheet" href="gece.css"></head><body>
 <nav><a href="./">← Kaf Dağı’na dön</a><span id="number"></span></nav>
 <div id="locked"><button id="knock" aria-label="Kapıyı çal"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="keyBrass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".32" stop-color="#bc772e"/><stop offset=".49" stop-color="#ffe7a1"/><stop offset=".64" stop-color="#b66c28"/><stop offset=".89" stop-color="#e0aa4c"/><stop offset="1" stop-color="#774121"/></linearGradient></defs>
@@ -61,7 +61,7 @@ dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{colo
 <header><h1>Müdavimler Odası</h1><p>Çayını nasıl içtiğini hâlâ bilmiyorum. İki türlü de demledim.</p></header>
 <span id="pan">‹ Odayı sağa sola kaydır ›</span>
 <div id="view"><div id="scene"><img alt="Ay ışığında bir okuma odası. Pencerenin iki yanında bir elma ağacıyla bir teleskop, masada iki fincan ve anahtarlı bir kitap." draggable="false"></div></div>
-<p id="guide">Masadaki kitabı senin için ayırdım.</p><div id="shortcuts"></div>
+<span id="phaseNote"></span><p id="guide">Masadaki kitabı senin için ayırdım.</p><div id="shortcuts"></div>
 </main>
 <dialog id="letter" aria-labelledby="name"><button id="close" aria-label="Kapat">×</button><span id="page"></span><h2 id="name"></h2><p id="story"></p><button id="turn">Sayfayı çevir →</button></dialog>
 <script>
@@ -143,4 +143,4 @@ dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{colo
  }
  touch();setInterval(touch,60000);window.addEventListener('pageshow',touch);
 })();
-</script></body></html>
+</script><script src="astronomy.js"></script><script src="gece.js"></script></body></html>
