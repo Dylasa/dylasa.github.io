@@ -120,6 +120,15 @@ h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)
  @keyframes pirouette{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
  @keyframes turnKey{0%{transform:rotateX(0)}100%{transform:rotateX(360deg)}}
 }
+
+#orchard{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;outline-offset:3px;border-radius:50%}
+#orchard:focus-visible{outline:1px solid #efbc81}
+#orchard .seeds{fill:#ffe5aa;opacity:0}
+#orchard[data-taps="1"] .seeds,#orchard[data-taps="2"] .seeds,#orchard.bitten .seeds{opacity:1}
+#orchard[data-taps="1"] .seeds~.seeds{opacity:0}
+body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index:100;animation:enterDoor 1.65s both}
+@keyframes enterDoor{0%,27%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){body.entering:after{animation:none}}
 </style></head>
 <body>
 <aside id="music" aria-label="Müzik kutusu">
@@ -186,11 +195,11 @@ h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)
 </div></aside>
 <div id="air" aria-hidden="true"></div>
 <main>
-<svg aria-hidden="true" viewBox="0 0 220 145">
+<svg id="orchard" viewBox="0 0 220 145" role="button" tabindex="0" aria-label="Elma, üç kez dokun">
 <defs><radialGradient id="red" cx=".28" cy=".24" r=".8"><stop stop-color="#ff8571"/><stop offset=".38" stop-color="#cf2038"/><stop offset=".82" stop-color="#7e061e"/><stop offset="1" stop-color="#360f1d"/></radialGradient>
 <path id="star" d="M0 -10Q1 0 7 0Q1 1 0 10Q-1 0 -7 0Q-1 0 0 -10"/></defs>
 <g stroke="#d3a66d" fill="none"><circle cx="110" cy="76" r="62"/><circle cx="110" cy="76" r="57" stroke-dasharray="1 4"/>
-<g id="apple"><path d="M108 60Q110 42 98 32L102 30Q114 44 111 57M111 48Q116 23 144 29Q134 47 111 48L138 31" fill="#b28b54"/>
+<circle class="seeds" cx="104" cy="128" r="2"/><circle class="seeds" cx="116" cy="128" r="2"/><g id="apple"><path d="M108 60Q110 42 98 32L102 30Q114 44 111 57M111 48Q116 23 144 29Q134 47 111 48L138 31" fill="#b28b54"/>
 <path fill="url(#red)" d="M110 57C71 35 58 79 83 111C95 126 100 115 110 116S128 126 140 104C161 64 140 42 110 57Z"/>
 <path d="M83 76Q84 61 97 61" stroke="#ffe0bf" stroke-linecap="round" stroke-width="3"/>
 </g><path d="M5 77H48M172 77H215"/></g>
@@ -464,4 +473,32 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
    stopVoice();state('Duraklatıldı','Devam et');
  };
 })();
+</script><script>
+(()=>{
+ const logo=document.getElementById('orchard'),fruit=logo.querySelector('path[fill="url(#red)"]'),whole=fruit.getAttribute('d');
+ let taps=0,reset,navigate;
+ const door=new Audio('kapi.mp3');door.preload='none';
+ function clean(){
+   clearTimeout(reset);clearTimeout(navigate);taps=0;
+   document.body.classList.remove('entering');logo.classList.remove('bitten');delete logo.dataset.taps;
+   fruit.setAttribute('d',whole);door.pause();
+ }
+ function tap(){
+   if(taps>=3)return;
+   clearTimeout(reset);logo.dataset.taps=++taps;
+   if(taps<3){reset=setTimeout(clean,3200);return}
+   logo.classList.add('bitten');
+   fruit.setAttribute('d','M110 57C71 35 58 79 83 111C95 126 100 115 110 116S128 126 140 104L144 96Q132 98 132 89Q120 85 130 77Q127 68 143 66Q134 44 110 57Z');
+   document.body.classList.add('entering');
+   const music=document.querySelector('#music.playing #playTune');if(music)music.click();
+   door.volume=Number(document.getElementById('loudness').value)/100;
+   try{if(localStorage.getItem('odaMuted')==='yes')door.muted=true}catch{}
+   door.currentTime=0;door.play().catch(()=>{});
+   navigate=setTimeout(()=>location.assign('oda.html'),1900);
+ }
+ logo.addEventListener('click',tap);
+ logo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)tap()}});
+ window.addEventListener('pageshow',clean);
+})();
 </script></body></html>
+
