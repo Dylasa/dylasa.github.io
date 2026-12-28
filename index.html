@@ -20,9 +20,20 @@ main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-
 #air{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 #air span,#air em{position:absolute;top:-22px;left:var(--x)}
 @media (prefers-reduced-motion:no-preference){
-  #air span{animation:fall var(--time) var(--delay) linear infinite}
-  #air span:before{content:"";display:block;width:var(--size);height:calc(var(--size)*1.38);border-radius:65% 42% 60% 18%;background:linear-gradient(120deg,#fff2e6 8%,#ffc8cb 43%,#e08b9a 52%,#ffd4d4 66%,#cd6577);animation:sway 3.4s var(--delay) ease-in-out infinite alternate}
-  @keyframes fall{0%{opacity:0}8%{opacity:.7}49%{opacity:.44}62%,100%{transform:translateY(calc(100vh + 60px));opacity:0}}
+  #air span{animation:descend var(--time) var(--delay) linear infinite}
+  #air span:before{content:"";display:block;width:var(--size);height:var(--size);animation:breeze var(--wave) var(--delay) ease-in-out infinite alternate}
+  #air.winter span:before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-16%20-16%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fffaff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20transform%3D%22rotate(0)%22%20d%3D%22M0%200V-14M-4-11L0-7L4-11M-3-5L0-3L3-5%22%2F%3E%3Cpath%20transform%3D%22rotate(60)%22%20d%3D%22M0%200V-14M-4-11L0-7L4-11M-3-5L0-3L3-5%22%2F%3E%3Cpath%20transform%3D%22rotate(120)%22%20d%3D%22M0%200V-14M-4-11L0-7L4-11M-3-5L0-3L3-5%22%2F%3E%3Cpath%20transform%3D%22rotate(180)%22%20d%3D%22M0%200V-14M-4-11L0-7L4-11M-3-5L0-3L3-5%22%2F%3E%3Cpath%20transform%3D%22rotate(240)%22%20d%3D%22M0%200V-14M-4-11L0-7L4-11M-3-5L0-3L3-5%22%2F%3E%3Cpath%20transform%3D%22rotate(300)%22%20d%3D%22M0%200V-14M-4-11L0-7L4-11M-3-5L0-3L3-5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+  #air.winter span.far:before{filter:blur(.9px);opacity:.68}
+  #air.spring span:before{height:calc(var(--size)*1.38);border-radius:65% 42% 60% 18%;background:linear-gradient(120deg,#fff2e6 8%,#ffc8cb 43%,#e08b9a 52%,#ffd4d4 66%,#cd6577);animation-name:sway}
+  #air.autumn span:before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23ffb449%22%20d%3D%22M3%2021Q-1%207%2021%202Q23%2021%203%2021%22%2F%3E%3Cpath%20fill%3D%22%23cd4523%22%20d%3D%22M3%2021Q13%2010%2021%202Q23%2021%203%2021%22%2F%3E%3Cpath%20stroke%3D%22%23ffe398%22%20fill%3D%22none%22%20d%3D%22M1%2023L18%205M8%2016L9%2010M12%2012L17%2011%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;animation-name:sway}
+  #air.autumn span:nth-child(odd):before{filter:hue-rotate(-28deg)}
+  #air.summer span{animation-name:rise}
+  #air.summer span:before{border-radius:50%;background:#fff7bb;box-shadow:0 0 4px #ffe265,0 0 12px 3px #ffb72899;animation:breeze var(--wave) var(--delay) ease-in-out infinite alternate,blink 2.6s var(--delay) ease-in-out infinite alternate}
+  @keyframes descend{0%{opacity:0}9%{opacity:.82}76%{opacity:.53}96%,100%{transform:translateY(calc(100vh + 55px));opacity:0}}
+  @keyframes rise{0%{transform:translateY(102vh);opacity:0}27%,68%{opacity:.86}100%{transform:translateY(9vh);opacity:0}}
+  @keyframes blink{0%,15%{opacity:.08}75%,100%{opacity:1}}
+  @keyframes breeze{from{transform:translateX(calc(-1 * var(--wind))) rotate(-30deg)}to{transform:translateX(var(--wind)) rotate(98deg)}}
+  @media(max-width:600px){#air span:nth-child(3n){display:none}}
   @keyframes sway{from{transform:translateX(-22px) rotate(-48deg) rotateY(20deg)}to{transform:translateX(30px) rotate(148deg) rotateY(124deg)}}
 }
 #air em{background:#ffe2a0;border-radius:50%;box-shadow:0 0 4px #fdb447}
@@ -30,7 +41,7 @@ main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-
 @media(prefers-reduced-motion:reduce){#apple{transition:none}#air{display:none}}
 </style></head>
 <body>
-<div id="air" aria-hidden="true"><span style="--x:13%;--time:24s;--delay:-3s;--size:9px"></span><span style="--x:78%;--time:28s;--delay:-8s;--size:11px"></span><span style="--x:38%;--time:33s;--delay:6s;--size:7px"></span><span style="--x:92%;--time:26s;--delay:12s;--size:8px"></span><span style="--x:59%;--time:31s;--delay:18s;--size:10px"></span></div>
+<div id="air" aria-hidden="true"></div>
 <main>
 <svg aria-hidden="true" viewBox="0 0 220 145">
 <defs><radialGradient id="red" cx=".28" cy=".24" r=".8"><stop stop-color="#ff8571"/><stop offset=".38" stop-color="#cf2038"/><stop offset=".82" stop-color="#7e061e"/><stop offset="1" stop-color="#360f1d"/></radialGradient>
@@ -77,13 +88,36 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelectorAll('#air em').forEach(n=>n.remove());doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
 </script><script>
 (()=>{
   const logo=document.querySelector('main svg'),air=document.getElementById('air');
   const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  const monthTR=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Europe/Istanbul'});
+  function seasonAt(date){
+    return ['winter','spring','summer','autumn'][Math.floor((Number(monthTR.format(date))%12)/3)];
+  }
+  function refreshSeason(){
+    const next=motion.matches?seasonAt(new Date()):'still';
+    if(air.className===next)return;
+    air.replaceChildren();
+    air.className=next;
+    if(next==='still')return;
+    const [count,min,size,seconds]={winter:[23,7,12,13],spring:[6,7,5,17],summer:[13,2,2,15],autumn:[8,12,9,16]}[next];
+    for(let i=0;i<count;i++){
+      const part=document.createElement('span');
+      const r=Math.random,far=i%3===1,t=seconds+r()*9+(far?4:0);
+      if(far)part.className='far';
+      part.style.cssText='--x:'+(4+92*(i+r())/count)+'%;--size:'+(min+size*(far ? .15 : r()))+'px;--time:'+t+'s;--delay:'+(-t*((i*.618+r()*.09)%1))+'s;--wave:'+(3+r()*4)+'s;--wind:'+(10+r()*24)+'px';
+      air.append(part);
+    }
+  }
+  refreshSeason();
+  setInterval(refreshSeason,60000);
+  document.addEventListener('visibilitychange',refreshSeason);
+  motion.addEventListener?.('change',refreshSeason);
   let timer,last=-100;
   logo.addEventListener('pointerdown',()=>{
     clearTimeout(timer);
