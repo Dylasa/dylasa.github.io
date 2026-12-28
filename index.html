@@ -66,6 +66,11 @@ main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-
  @keyframes fold{from{transform:rotateX(175deg)}to{transform:rotateX(0)}}
  @keyframes seal{0%{opacity:0;transform:scale(1.6)}75%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
 }
+h1 svg{width:min(100%,320px);height:auto;filter:drop-shadow(0 2px 6px #db714433)}
+#paper .salute{font:italic 21px Georgia,serif;margin:0 0 10px}
+#paper .signature{max-width:225px;margin:15px 0 0 auto}
+#paper .signature input{background:transparent;border:none;border-bottom:1px solid #986746;border-radius:0;padding:6px 0}
+#paper ::placeholder{color:#765348;opacity:1}
 </style></head>
 <body>
 <div id="air" aria-hidden="true"></div>
@@ -79,23 +84,36 @@ main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-
 <path d="M83 76Q84 61 97 61" stroke="#ffe0bf" stroke-linecap="round" stroke-width="3"/>
 </g><path d="M5 77H48M172 77H215"/></g>
 <g class="stars" fill="#ffdb9f"><use href="#star" x="30" y="77"/><use href="#star" x="190" y="77"/><use href="#star" x="65" y="37"/><use href="#star" x="156" y="112"/><use href="#star" x="110" y="14"/></g></svg>
-<h1>Dylasa</h1><p id="bio"></p><div id="links"></div>
-<section id="mektup" aria-label="Müellife bir mektup">
-<button type="button" id="openLetter" aria-controls="paper" aria-expanded="false">Müellife Bir Mektup</button>
+<h1 aria-label="Dylasa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 134" aria-hidden="true">
+<defs><linearGradient id="inkGold" x2="0%" y2="100%"><stop stop-color="#efba83"/><stop offset=".46" stop-color="#fff3d8"/><stop offset=".71" stop-color="#ffdfb2"/><stop offset="1" stop-color="#d99866"/></linearGradient></defs>
+<g fill="url(#inkGold)" stroke="#ffe4bd" stroke-width=".55" stroke-linejoin="round">
+<path d="M43 56C-5 55 25 9 93 13C180 18 149 102 62 91C-7 82 33 65 53 77C83 96 109 105 133 78C110 109 77 97 51 78C35 68 0 82 61 88C125 95 175 19 91 15C34 12 1 51 43 56Z"/>
+<path d="M95 26C76 27 67 82 42 88C69 91 80 34 95 26Z"/>
+<path d="M95 26C88 18 50 32 56 48C60 57 82 49 91 39C82 51 57 60 54 48C49 31 88 17 95 26Z"/>
+<g transform="translate(15 0)"><path d="M121 78Q143 45 149 55C151 62 124 101 152 78L174 54L182 52C169 79 153 125 122 125C91 125 126 99 159 88Q179 80 188 67Q184 79 160 90C130 101 96 123 122 123C143 123 156 88 170 62C154 83 117 111 143 60Q146 51 121 78Z"/>
+<path fill-rule="evenodd" d="M174 85C196 61 244 -1 211 24C194 37 156 126 215 72C164 115 204 43 213 26C236 6 200 55 174 85Z"/>
+<path id="letterA" d="M244 63C244 39 206 62 206 83C207 101 231 77 241 65C223 104 252 86 264 69C252 82 233 100 247 69L255 53L247 55L243 63C230 79 204 102 218 73C228 54 243 49 244 63Z"/>
+<path d="M253 82Q268 65 277 52C289 36 289 50 278 54C276 65 296 82 269 89C246 94 262 74 280 82Q290 86 300 71Q290 88 279 83C261 76 251 94 270 87C282 80 272 69 276 57Q262 75 253 82Z"/>
+<use href="#letterA" x="84"/>
+<path d="M338 80C371 42 397 74 358 86C322 98 245 95 195 112C232 96 319 97 358 84C391 74 373 45 338 80Z"/>
+</g></g>
+<g fill="#f1b97c"><path d="M165 23q1 8 7 9q-6 1-7 9q-1-8-7-9q6-1 7-9M371 38q1 7 6 8q-5 1-6 8q-1-7-6-8q5-1 6-8"/><circle cx="360" cy="37" r="1.6"/><circle cx="174" cy="21" r="1.4"/></g></svg></h1><p id="bio"></p><div id="links"></div>
+<section id="mektup" aria-label="Bana yaz">
+<button type="button" id="openLetter" aria-controls="paper" aria-expanded="false">Bana yaz</button>
 <div id="paper" hidden></div>
 <template id="stationery">
 <form id="letterForm" action="https://formspree.io/f/xgaydedr" method="post">
-<p>Bazı mektuplar Kaf Dağı'nın ardına kadar ulaşırmış.</p>
-<input type="hidden" name="subject" value="Kaf Dağı’nın ardından bir mektup">
-<label>Müstear adın (isteğe bağlı)<input name="name" maxlength="60" autocomplete="off" placeholder="İmzasız da olur…"></label>
-<label>Mektubun<textarea name="message" rows="5" required maxlength="2000" placeholder="Sevgili Dylasa…"></textarea></label>
-<small>Mektubun Formspree aracılığıyla Dylasa’ya iletilir. Sitede yayımlanmaz. Lütfen özel bilgilerini paylaşma.</small>
-<button type="submit">Mühürle ve Gönder</button>
+<input type="hidden" name="subject" value="Dylasa’ya yeni bir mektup">
+<label class="salute" for="message">Sevgili Dylasa,</label>
+<textarea id="message" name="message" rows="5" required maxlength="2000" aria-label="Mektubun"></textarea>
+<label class="signature">İmza<input name="name" maxlength="60" autocomplete="off" placeholder="Boş bırakabilirsin"></label>
+<small>Mektubun Formspree üzerinden e-postama gelir. Sitede yayımlanmaz.</small>
+<button type="submit">Mektubu gönder</button>
 <output role="status" aria-live="polite"></output>
 </form>
 <div id="delivered" hidden tabindex="-1"><div class="envelope" aria-hidden="true"></div>
-<p>Mektubun yola çıktı. Umarım kuzgunlar adresi karıştırmazlar.</p>
-<button id="again" type="button">Yeni bir mektup yaz</button></div>
+<p>Mektubun gönderildi. Bana yazdığın için teşekkür ederim.</p>
+<button id="again" type="button">Bir mektup daha yaz</button></div>
 </template>
 </section>
 <footer>☙ ✧ ❧</footer></main>
@@ -199,7 +217,7 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  form.onsubmit=async e=>{
    e.preventDefault();
    if(btn.disabled||form.hidden)return;
-   if(!note.value.trim()){status.textContent='Kâğıt hâlâ boş. Birkaç kelime yazmayı unuttun galiba.';note.focus();return}
+   if(!note.value.trim()){status.textContent='Göndermeden önce bir şeyler yazmalısın.';note.focus();return}
    const data=new FormData(form);
    data.set('name',pen.value.trim()||'İmzasız');
    btn.disabled=pen.readOnly=note.readOnly=true;
@@ -209,7 +227,7 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
      const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:abort.signal});
      const result=await response.json();
      if(!response.ok||result.errors?.length||result.error||result.ok===false){
-       status.textContent=response.status===429?'Şu an çok fazla mektup var. Biraz sonra yeniden dene.':'Mektup gönderilemedi. Yazdıkların burada, lütfen tekrar dene.';
+       status.textContent=response.status===429?'Biraz sonra yeniden dener misin?':'Mektup gönderilemedi. Yazdıkların burada, lütfen tekrar dene.';
        return;
      }
      form.reset();form.hidden=true;done.hidden=false;
@@ -217,7 +235,7 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
    }catch{
      status.textContent='Gönderimi doğrulayamadık. Mektubun hâlâ burada. Bağlantını kontrol edip yeniden deneyebilirsin.';
    }finally{
-     clearTimeout(timer);btn.disabled=pen.readOnly=note.readOnly=false;btn.textContent='Mühürle ve Gönder';
+     clearTimeout(timer);btn.disabled=pen.readOnly=note.readOnly=false;btn.textContent='Mektubu gönder';
    }
  };
 })();
