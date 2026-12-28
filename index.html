@@ -10,17 +10,36 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid #c2945d55;outl
 main,details{max-width:470px;margin:auto}svg{width:205px;display:block;margin:auto}h1{font:normal clamp(52px,14vw,76px) Georgia;letter-spacing:-.05em;margin:-5px 0 6px}p{font-style:italic;line-height:1.55;color:#ebcdbd;margin:0 auto 34px;text-wrap:balance}h2{display:flex;align-items:center;gap:14px;color:#dfb887;font:11px Arial;letter-spacing:3px;margin:32px 0 16px}h2:before,h2:after{content:"";height:1px;flex:1;background:#c495675c}
 a,.demo{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;text-align:left;background:linear-gradient(110deg,#5b253281,#321b2577);border:1px solid #b7846377;padding:15px 19px;margin:10px 0;border-radius:4px;transition:.2s;overflow-wrap:anywhere}a:hover,a:focus-visible{background:#622435;transform:translateY(-2px)}i,b{color:#eabe89;font:italic 16px Georgia}b{margin-left:auto;font:20px Arial}footer{margin:35px auto;color:#c39b76;letter-spacing:7px}
 details{border:1px solid #a47761;padding:16px;background:#23161e;text-align:left;font:15px/1.5 system-ui}summary,button{cursor:pointer;color:#ffdfaf}label{display:block;margin-top:12px}input,button,select{font:16px system-ui;padding:10px;border:1px solid #95685b;border-radius:5px;color:#fff4e7;background:#1a1016;max-width:100%;margin:4px 0}input{width:100%}button{background:#702438}fieldset{margin:16px 0;border:1px solid #64414b;min-width:0}output{display:block;color:#ffce9d} @media(prefers-reduced-motion:no-preference){.stars{animation:shine 3s ease-in-out infinite alternate}@keyframes shine{to{opacity:.42}}}
+
+@media (hover:hover) and (pointer:fine){
+  body,html,main a,main button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20stroke%3D%22%23260d19%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M1%201L17%205L22%2013L13%2022L5%2017Z%22%20fill%3D%22%23ffdf9e%22%2F%3E%3Cpath%20d%3D%22M1%201L11%2011%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%222%22%20fill%3D%22%2349182b%22%2F%3E%3Cpath%20d%3D%22M14%2021L21%2014L27%2020L20%2027Z%22%20fill%3D%22%2396203a%22%2F%3E%3Cpath%20d%3D%22M12%2022L22%2012L24%2014L14%2024Z%22%20fill%3D%22%23ffdfa0%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 1 1,auto}
+  main svg:hover #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-shadow(0 0 13px #ff2348af)}
+}
+#apple{transition:filter .45s ease}
+main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-shadow(0 0 13px #ff2348af)}
+#air{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+#air span,#air em{position:absolute;top:-22px;left:var(--x)}
+@media (prefers-reduced-motion:no-preference){
+  #air span{animation:fall var(--time) var(--delay) linear infinite}
+  #air span:before{content:"";display:block;width:var(--size);height:calc(var(--size)*1.38);border-radius:65% 42% 60% 18%;background:linear-gradient(120deg,#fff2e6 8%,#ffc8cb 43%,#e08b9a 52%,#ffd4d4 66%,#cd6577);animation:sway 3.4s var(--delay) ease-in-out infinite alternate}
+  @keyframes fall{0%{opacity:0}8%{opacity:.7}49%{opacity:.44}62%,100%{transform:translateY(calc(100vh + 60px));opacity:0}}
+  @keyframes sway{from{transform:translateX(-22px) rotate(-48deg) rotateY(20deg)}to{transform:translateX(30px) rotate(148deg) rotateY(124deg)}}
+}
+#air em{background:#ffe2a0;border-radius:50%;box-shadow:0 0 4px #fdb447}
+#air em.glint{clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%);background:#fff2bf}
+@media(prefers-reduced-motion:reduce){#apple{transition:none}#air{display:none}}
 </style></head>
 <body>
+<div id="air" aria-hidden="true"><span style="--x:13%;--time:24s;--delay:-3s;--size:9px"></span><span style="--x:78%;--time:28s;--delay:-8s;--size:11px"></span><span style="--x:38%;--time:33s;--delay:6s;--size:7px"></span><span style="--x:92%;--time:26s;--delay:12s;--size:8px"></span><span style="--x:59%;--time:31s;--delay:18s;--size:10px"></span></div>
 <main>
 <svg aria-hidden="true" viewBox="0 0 220 145">
 <defs><radialGradient id="red" cx=".28" cy=".24" r=".8"><stop stop-color="#ff8571"/><stop offset=".38" stop-color="#cf2038"/><stop offset=".82" stop-color="#7e061e"/><stop offset="1" stop-color="#360f1d"/></radialGradient>
 <path id="star" d="M0 -10Q1 0 7 0Q1 1 0 10Q-1 0 -7 0Q-1 0 0 -10"/></defs>
 <g stroke="#d3a66d" fill="none"><circle cx="110" cy="76" r="62"/><circle cx="110" cy="76" r="57" stroke-dasharray="1 4"/>
-<path d="M108 60Q110 42 98 32L102 30Q114 44 111 57M111 48Q116 23 144 29Q134 47 111 48L138 31" fill="#b28b54"/>
+<g id="apple"><path d="M108 60Q110 42 98 32L102 30Q114 44 111 57M111 48Q116 23 144 29Q134 47 111 48L138 31" fill="#b28b54"/>
 <path fill="url(#red)" d="M110 57C71 35 58 79 83 111C95 126 100 115 110 116S128 126 140 104C161 64 140 42 110 57Z"/>
 <path d="M83 76Q84 61 97 61" stroke="#ffe0bf" stroke-linecap="round" stroke-width="3"/>
-<path d="M5 77H48M172 77H215"/></g>
+</g><path d="M5 77H48M172 77H215"/></g>
 <g class="stars" fill="#ffdb9f"><use href="#star" x="30" y="77"/><use href="#star" x="190" y="77"/><use href="#star" x="65" y="37"/><use href="#star" x="156" y="112"/><use href="#star" x="110" y="14"/></g></svg>
 <h1>Dylasa</h1><p id="bio"></p><div id="links"></div>
 <footer>☙ ✧ ❧</footer></main>
@@ -58,7 +77,29 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelectorAll('#air em').forEach(n=>n.remove());doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
+</script><script>
+(()=>{
+  const logo=document.querySelector('main svg'),air=document.getElementById('air');
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  let timer,last=-100;
+  logo.addEventListener('pointerdown',()=>{
+    clearTimeout(timer);
+    logo.classList.add('lit');
+    timer=setTimeout(()=>logo.classList.remove('lit'),1100);
+  });
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||!motion.matches||e.timeStamp-last<36||!air.animate)return;
+    last=e.timeStamp;
+    const dot=document.createElement('em'),rand=Math.random;
+    const size=rand()<.2?7:1.4+rand()*1.8;
+    if(size===7)dot.className='glint';
+    dot.style.cssText='left:'+(e.clientX+rand()*9-6)+'px;top:'+(e.clientY+rand()*9-4)+'px;width:'+size+'px;height:'+size+'px';
+    air.append(dot);
+    const anim=dot.animate([{opacity:0,transform:'scale(.4)'},{opacity:.94,offset:.16,transform:'scale(1)'},{opacity:0,transform:'translate('+(rand()*20-10)+'px,'+(10+rand()*18)+'px) scale(.15)'}],450+rand()*350);
+    anim.onfinish=anim.oncancel=()=>dot.remove();
+  },{passive:true});
+})();
 </script></body></html>
