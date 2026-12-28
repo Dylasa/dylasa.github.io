@@ -234,7 +234,7 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 <g class="lan"><circle cx="26" cy="78" r="36" fill="url(#aura)"/><path d="M20 69Q26 44 32 69L35 86H17Z" fill="#ffd675" stroke="#6e3523" stroke-width="2"/><path d="M14 69L26 61L38 69ZM15 89H37L33 85H19Z" fill="#512536"/><path d="M26 70V85" stroke="#a95323"/></g>
 <g transform="rotate(-12 114 64)"><path d="M97 53H133V76H97Z" fill="#ffdfa7"/><path d="M97 53L115 67L133 53" fill="none" stroke="#995b36"/><circle cx="115" cy="66" r="4" fill="#9c1c29"/></g></svg>
 <span id="midHello">Geç kaldın. Kapıda biri seni bekliyor.</span></button>
-<p id="nightSlip" hidden>“Kabullen” dedi. “Kendini ve çevreni oldukları gibi kabullen.”<br><small>Zihnimde Saklı Sandıklarım</small></p></div><p id="bio"></p><a id="brass" href="mudavimler.html" hidden aria-label="Pirinç anahtarla Müdavimler Odası’nı aç"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<p id="nightSlip" hidden></p></div><p id="bio"></p><a id="brass" href="mudavimler.html" hidden aria-label="Pirinç anahtarla Müdavimler Odası’nı aç"><svg viewBox="0 0 132 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="keyBrass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b6"/><stop offset=".32" stop-color="#bc772e"/><stop offset=".49" stop-color="#ffe7a1"/><stop offset=".64" stop-color="#b66c28"/><stop offset=".89" stop-color="#e0aa4c"/><stop offset="1" stop-color="#774121"/></linearGradient></defs>
 <g transform="rotate(-8 65 30)" stroke="#6f3c1d" stroke-width="1" fill="url(#keyBrass)">
 <path d="M43 27H120Q126 30 120 33H117V46H111V40H106V45H99V33H43Z"/>
@@ -574,4 +574,27 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  window.addEventListener('storage',e=>{if(e.key===name||e.key==='dylasa.gold.v1'||e.key===null)paint(read().count)});
  setInterval(()=>{if(started)record(false)},60000);
 })();
-</script><script src="gece.js"></script></body></html>
+</script><script>(()=>{
+ const messages=[
+  "Gecenin bu saatinde hâlâ uyanık olduğuna göre, senin de kabullenmekte güçlük çektiğin bir şeyler var.",
+  "Söylesene, herkes uyuduktan sonra zihninde saklı hangi sandığın kapağını aralıyorsun?",
+  "Seni buraya kadar takip eden adamı tanıyor musun? Ona da çay koyayım mı?",
+  "Şu sandığın üstüne bir zahmet oturuver. İçeriden mandalı açmayı öğrenmiş.",
+  "Pencereye yaklaşmadan evvel perdeleri çek. Bu gece sokak lambasının altında sen duruyorsun.",
+  "Bu mektubu sana sabah vermemi tembihlemiştin. Sabahları beni hatırlamadığını unutmuşsun.",
+  "Biraz evvel kapıyı çaldığımda içeriden “Uyudu,” dediler. Sen kiminle kalıyorsun?",
+  "Uyuyamadığın geceleri saymayı ne zaman bıraktın? Benim defterimde sana ayırdığım sayfalar bitti."
+];
+ const slip=document.getElementById('nightSlip');
+ let last=-1;
+ function draw(){
+   const key='dylasa.midnight.last';
+   if(last<0)try{last=messages.indexOf(localStorage.getItem(key))}catch{}
+   const choices=messages.filter((_,i)=>i!==last);
+   const message=choices[Math.floor(Math.random()*choices.length)];
+   last=messages.indexOf(message);
+   slip.textContent='“'+message+'”';
+   try{localStorage.setItem(key,message)}catch{}
+ }
+ document.getElementById('courier').addEventListener('click',draw,{once:true});
+})();</script><script src="gece.js"></script></body></html>
