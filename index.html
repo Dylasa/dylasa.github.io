@@ -528,7 +528,7 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
  function paint(n){
    const bio=document.getElementById('bio'),key=document.getElementById('brass');
    if(!bio||!key)return;
-   bio.textContent=n>=10?'Artık kapıyı çalmana lüzum yok. Anahtarın sende kalsın.':n>=5?'Goo, yine geldiğini söylüyor.':n>=2?'Demek yolu hatırladın.':data.bio;
+   bio.textContent=n>=10?'Artık kapıyı çalmana lüzum yok. Anahtarın sende kalsın.':n>=5?'Goo seni görünce şapkasını çıkardı.':n>=2?'Demek yolu hatırladın.':data.bio;
    let gold=false;
    try{gold=localStorage.getItem('dylasa.gold.v1')==='yes'}catch{}
    key.hidden=!gold&&n<10;

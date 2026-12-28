@@ -44,6 +44,9 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 @media(max-width:740px){main{width:95%}#mobile{display:block;margin:0 0 11px;font:13px system-ui;color:#eac591}.tools button{font-size:13px;padding:7px 10px}nav{padding:4px 5px}h1{margin:5px auto 10px}header p{padding-bottom:10px}#scene{min-width:675px}#volume{width:56px}}
 @media(prefers-reduced-motion:no-preference){body{animation:appear .7s ease-out}#gooEyes{transform-origin:86px 117px;animation:blink 5s infinite}.clues .hot:after{animation:glow 1.4s infinite alternate}dialog[open]{animation:appear .25s ease-out}@keyframes appear{from{opacity:0}to{opacity:1}}@keyframes blink{0%,91%,96%,100%{transform:scaleY(1)}94%{transform:scaleY(.05)}}}
 @media(prefers-reduced-motion:reduce){#mirror:after,#flame{animation:none}}
+#katreFrame{position:absolute;pointer-events:none;left:36.22%;top:11.48%;width:7.68%;height:16.62%;border-radius:7%;object-fit:cover;box-shadow:0 0 2px #170c08}
+#portraitLarge{width:min(58%,185px);height:auto;margin:0 auto 14px;border:2px solid #be905c;outline:1px solid #5b3024;outline-offset:3px}
+#portraitLarge:not([hidden]){display:block}
 </style></head>
 <body>
 <nav><a href="./">← Kaf Dağı’na dön</a><div><button id="mute" aria-pressed="false">Ses açık</button><input id="volume" aria-label="Ses seviyesi" type="range" value="42" min="0" max="100"></div></nav>
@@ -51,7 +54,7 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 <main>
 <span id="mobile">‹ Odayı sağa sola kaydır ›</span>
 <div id="window"><div id="scene"><img id="study" src="oda.webp" width="1536" style="height:auto" height="1024" draggable="false" alt="Mum ışığındaki çalışma odasında üç portre, bir ayna, pirinç bir gramofon ve kadife koltukta bir ayıcık.">
-<div id="mirror"></div><div id="flame"></div>
+<img id="katreFrame" src="katre.webp" alt="Katre, boynuna uzanan siyah saçları ve kapkara gözleriyle."><div id="mirror"></div><div id="flame"></div>
 <span class="inscription">Henüz<br>yazılmadı.</span><span class="warning">DOKUNMA!</span>
 <button id="find" aria-label="Goo’yu yakala"><svg xmlns="http://www.w3.org/2000/svg" id="gooPeek" aria-hidden="true" viewBox="0 0 186 246">
 <defs>
@@ -77,7 +80,7 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 <div class="tools"><button id="clues" aria-pressed="false">✧ İpuçları</button><button id="gram">▷ Gramofon</button><button id="count">Goo · 0/5</button></div>
 <p id="guide" role="status">Eşyalara dokun. Goo’yu beş kez bulursan sana bir şey göstereceğim.</p>
 </main>
-<dialog id="card" aria-labelledby="heading"><button id="dismiss" aria-label="Kapat">×</button><div id="kicker"></div><h2 id="heading"></h2><p id="copy"></p><div id="actions"></div></dialog>
+<dialog id="card" aria-labelledby="heading"><button id="dismiss" aria-label="Kapat">×</button><div id="kicker"></div><h2 id="heading"></h2><img id="portraitLarge" src="katre.webp" alt="Katre" hidden><p id="copy"></p><div id="actions"></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
 const room=$('scene'),card=$('card'),guide=$('guide'),find=$('find');
@@ -106,7 +109,7 @@ gram.onpause=()=>$('gram').textContent='▷ Gramofon';
 $('gram').onclick=record;
 window.addEventListener('pagehide',()=>{gram.pause();pulse.pause()});
 function show(tag,title,copy,actions=[]){
- $('kicker').textContent=tag;$('heading').textContent=title;$('copy').textContent=copy;
+ $('portraitLarge').hidden=title!=='Katre';$('kicker').textContent=tag;$('heading').textContent=title;$('copy').textContent=copy;
  $('actions').replaceChildren();
  for(const [name,fn] of actions){const b=document.createElement('button');b.textContent=name;b.onclick=fn;$('actions').append(b)}
  if(!card.open)card.showModal();
@@ -125,13 +128,13 @@ let last=-1;
 function predict(){last=(last+1+Math.floor(Math.random()*(prophecies.length-(last<0?0:1))))%prophecies.length;
  show('Kristal küre','Falına düşen',prophecies[last],[['Bir daha bak',predict]])}
 function chest(){
- show('Sandıktan çıkan kâğıt','Anahtar teslimi','“Bir anahtar buldum,” dedi çocuk.\n\nÇilingir gözlüğünü indirdi. “Kapısını da getirseydin.”\n\n“Getirdim.”\n\nÇilingir dükkânının kapısına baktı. Az evvel orada asılı duran çıngırak şimdi çocuğun avucundaydı.',[['Arkasını çevir',()=>show('Kurşun kalemle','Teslim alan','Çilingir, kapıyı yerine taktıktan sonra çocuğa bir makbuz verdi.\n\nÇocuk sokağa çıktı. Makbuzda adı, soyadı, bir de çoktan yıkılmış olan evlerinin adresi yazıyordu.')]])}
-function desk(){show('Yazı masası','Kenar notu','Goo’nun şapkasını bir çocuğun başında unuttum. Geri almak için istasyona döndüğümüzde çocuğun doğum günü olduğunu öğrendik.\n\nŞapkayı vaktinde alsaydık o evde sekiz mum yanacaktı yine. Biz görmeyecektik.\n\nŞapkayı orada bırak.')}
-function bin(){show('Buruşuk kâğıtlar','Üstü çizilmiş bir son','“Böylece Katre kalbini ait olduğu yere koydu.”\n\nCümlenin altına siyah iplikle küçük bir not dikilmiş.\n\n“Ben zaten öyle yapmıştım. Ayımı kim söktü?”',[['Diğer kâğıt',()=>show('Başka bir ihtimal','Bir cümlelik son','Kuzgunlar üçüncü kez çağırdığında Andora pencereyi kapattı ve o gece ilk defa deliksiz uyudu.')]])}
+ show('Zihnimde Saklı Sandıklarım','Sokak lambasının altında','Sandığın dibine, bir sokak lambasının altından çekilmiş iki fotoğraf yapışmış.\n\nİlkinde paltolu bir adam var. İkincisinde, aynı adamın az evvel durduğu yerde senin gölgen.',[['Fotoğrafları çevir',()=>show('Zihnimde Saklı Sandıklarım','Arka yüz','İlk fotoğrafın arkasında senin el yazınla “Onu ilk gördüğüm gün” yazıyor.\n\nİkincisinin arkasında, tanımadığın bir el yazısıyla, “Beni nihayet gördüğü gün.”')]])}
+function desk(){show('Cenneti Yaktım O Yaşasın Diye','Roma, 1809','Kâğıdın sağ üst köşesine, birbirinden pek farklı iki el yazısıyla aynı tarih düşülmüş.\n\n“Peder Gregorio, dün gece çanları kim çaldı?”\n\nCevap, mektubun kat yerine güçlükle sığmış.\n\n“Ben de sana onu soracaktım, Silvano.”')}
+function bin(){show('Kelimelerin Otopsisi','İlk teşhis','Cümleyi masaya yatırdım. Nabzı gayet yerindeydi.\n\n“Peki,” dedim, “okur üçüncü satırda niçin öldü?”',[['Diğer kâğıt',()=>show('Kuzgunlar Çağırdığında','Üstü çizilmiş bir son','Kuzgunlar üçüncü kez çağırdığında Andora pencereyi kapattı ve o gece ilk defa deliksiz uyudu.')]])}
 function bear(){pulse.currentTime=0;listen(pulse);show('Katre’nin Tuhaf Meseleleri','Kulağını yaklaştır.','“Duydun mu, Goo? Şimdi de ayının kalbi atıyor diyorlar. Bir gün olsun benimkini bana yakıştıramadılar.”',[['Tekrar dinle',()=>{pulse.currentTime=0;listen(pulse)}]])}
 function black(){show('Eksi Sonsuz','DOKUNMA!','Kara kitabın ilk sayfasında, kitaba dokunmamanız gerektiği yazıyor.\n\nBu ikazı ilk sayfaya iliştiren her kimse, oldukça çarpık bir mizah anlayışına sahip olmalı.',[['Sayfayı çevir',()=>show('Eksi Sonsuz','İkinci sayfa','Parmağının ucunda küçücük bir mürekkep lekesi var. Sayfanın ortasındaki nokta kayıp.\n\nBir cümleyi nerede bitireceğimize artık sen karar vereceksin.')]])}
 const portraits=[
- ['Katre','Ressam burnumu boyamak için hangi kırmızıyı kullandığımı sordu. Boyayı ona verdim. Şimdi resmin burnunu silersem benimki de silinir mi diye merak ediyorum.'],
+ ['Katre','Ressam burnumu boyamayı unutmuştu. Resmi eve götürünce kendim boyadım. Ertesi sabah adamcağız kapıma dikildi. “İmzamı da sen atmışsın,” dedi.'],
  ['Ruya','Ressam bana, “Biraz olsun kıpırdamasan,” dedi. Arkasında asılı duran aynada yarın giyeceğim elbiseyi görmüştüm. Arkasını nasıl bağlamışım, onu anlamaya çalışıyordum.'],
  ['Andora','Tacın iç tarafına küçücük bir kuzgun kazınmış. Andora onu ilk kez çocukken, tacı ters çevirip içine kiraz doldurduğunda görmüş.']
 ];
@@ -142,7 +145,7 @@ const spots=[
  ['Ayna',76,24,12,30,()=>show('Aynadan Öte','Gümüş sır','Aynanın önünde durdun. Yansıman arkasını dönüp birine işaret etti.\n\nCamın öbür yüzünde, buğunun üzerine yazılmış iki isim var.\n\nAdelyn  ·  Raelynn')],
  ['Kristal küre',69,44,8,12,predict],
  ['Kara Kitap',51,51,11,12,black],
- ['Yazı masası',61,49,8,15,desk],['Kâğıtlar',37,53,15,9,desk],
+ ['Yazı masası',61,49,8,15,desk],['Kâğıtlar',37,53,15,9,()=>show('Kuzgunlar Çağırdığında','Kalpler Odası','Sarayın demirbaş defterinde bir anahtar, bir çekiç ve bir de boş çekmece kayıtlı.\n\n“Boş çekmeceyi niçin kayda geçirdiniz?”\n\n“Dün saydığımızda da boştu, leydim. Lakin dün iki taneydi.”')],
  ['Oyuncak ayı',90,62,12,20,bear],
  ['Sandık',12,79,21,26,chest],['Çöp sepeti',31,76,10,16,bin]
 ];
@@ -156,7 +159,7 @@ const places=[[23,23,'Kitapların arasında.'],[86,38,'Pencereden dışarı bak�
 for(let i=places.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[places[i],places[j]]=[places[j],places[i]]}
 let score=Math.min(5,Math.max(0,parseInt(get('gooFound','0'),10)||0));
 function reward(){
- show('Goo’nun sakladığı not','Saklambaç meselesi','Goo’yu beş kere buldum. Altıncıda saklanma sırası bendeydi.\n\nDolaba girdim. Kapıyı örttüm. İçerisi pek karanlıktı.\n\n“Goo,” dedim, “beni arıyor musun?”\n\n“Arıyorum,” dedi yanı başımdan.\n\nBir müddet yan yana oturduk. Sonra ikimizi de bulması için Ruya’yı çağırdık.',[['Yeniden oyna',()=>{score=0;card.close();places.push(places.shift());place()}]]);
+ show('Goo’nun sakladığı not','Saklambaç meselesi','Goo’yu beş kere buldum. Altıncıda saklanma sırası bendeydi.\n\nDolaba girdim. Kapıyı örttüm. İçerisi pek karanlıktı.\n\nBir müddet sonra solumda iki beyaz göz açıldı.\n\n“Goo, sen de saklanırsan bizi kim bulacak?”\n\nGoo dolabın kapağına üç kere vurdu.\n\nDışarıdan Ruya’nın sesi geldi.\n\n“İkiniz de paltomun üstünden kalkar mısınız?”',[['Yeniden oyna',()=>{score=0;card.close();places.push(places.shift());place()}]]);
 }
 function place(){
  save('gooFound',score);find.hidden=score===5;
@@ -178,4 +181,3 @@ $('window').scrollLeft=($('window').scrollWidth-$('window').clientWidth)/2;
  touch();setInterval(touch,60000);window.addEventListener('pageshow',touch);
 })();
 </script></body></html>
-
