@@ -39,6 +39,33 @@ main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-
 #air em{background:#ffe2a0;border-radius:50%;box-shadow:0 0 4px #fdb447}
 #air em.glint{clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%);background:#fff2bf}
 @media(prefers-reduced-motion:reduce){#apple{transition:none}#air{display:none}}
+ 
+#mektup{margin:32px auto 0;scroll-margin-top:20px}
+#mektup button{font:17px Georgia,serif;min-height:46px}
+#openLetter{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px;border:1px solid #ce996c;background:linear-gradient(115deg,#76263b,#48172a);outline:1px solid #f1bb8238;outline-offset:-5px;box-shadow:0 6px 22px #09030655}
+#openLetter:before{content:"✉";font:23px Georgia;color:#ffdda5}
+#openLetter:after{content:"＋";font:16px Georgia}
+#openLetter[aria-expanded=true]:after{content:"−"}
+#openLetter:hover,#letterForm button:hover{filter:brightness(1.18)}
+#paper{margin:9px 0;padding:clamp(18px,5vw,30px);background:linear-gradient(100deg,#e8cba2,#fff1d7 40%,#f2d8b2);border-radius:4px;color:#4c2630;outline:1px solid #92573477;outline-offset:-8px;text-align:left}
+#paper p{font:italic 18px/1.45 Georgia,serif;text-align:center;color:#582234;margin:0 0 18px}
+#paper label{font:16px/1.5 Georgia,serif}
+#paper small,#paper output{display:block;color:#663a37;font:13px/1.5 system-ui;margin:10px 0}
+#paper input,#paper textarea{font:17px/1.55 Georgia,serif;color:#391823;background:#fff9ed80;border:1px solid #96654a91;border-radius:3px;display:block;padding:10px;width:100%;margin-top:4px;resize:vertical}
+#paper :focus-visible{outline:2px solid #792638;outline-offset:2px}
+#paper button{display:block;margin:14px auto 0;color:#fff1d1;background:#782139;border:1px solid #a56141;padding:10px 22px}
+#paper button:disabled{opacity:.65;cursor:wait}
+#paper output:empty{display:none}
+#delivered{text-align:center;padding-top:44px}
+.envelope{position:relative;width:124px;height:78px;margin:0 auto 26px;background:linear-gradient(32deg,#dbad78 49%,transparent 50%),linear-gradient(-32deg,#e2b883 49%,#bd8759 50%);box-shadow:0 5px 12px #60352247;perspective:360px}
+.envelope:before{content:"";position:absolute;inset:0;background:#fbe4ba;clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top}
+.envelope:after{content:"D";position:absolute;top:29px;left:45px;width:34px;height:34px;border-radius:47% 52% 49% 54%;background:radial-gradient(circle at 35% 24%,#b63641,#690e20 78%);color:#ffbf8c;font:italic bold 22px/34px Georgia;box-shadow:0 2px 4px #40141e77,inset 0 0 0 3px #8b1428,inset 0 0 0 4px #d96654}
+@media(prefers-reduced-motion:no-preference){
+ #delivered:not([hidden]) .envelope:before{animation:fold .65s ease-in-out both}
+ #delivered:not([hidden]) .envelope:after{animation:seal .42s .62s ease-out both}
+ @keyframes fold{from{transform:rotateX(175deg)}to{transform:rotateX(0)}}
+ @keyframes seal{0%{opacity:0;transform:scale(1.6)}75%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
+}
 </style></head>
 <body>
 <div id="air" aria-hidden="true"></div>
@@ -53,6 +80,24 @@ main svg.lit #apple{filter:brightness(1.18) drop-shadow(0 0 5px #ffbc6caa) drop-
 </g><path d="M5 77H48M172 77H215"/></g>
 <g class="stars" fill="#ffdb9f"><use href="#star" x="30" y="77"/><use href="#star" x="190" y="77"/><use href="#star" x="65" y="37"/><use href="#star" x="156" y="112"/><use href="#star" x="110" y="14"/></g></svg>
 <h1>Dylasa</h1><p id="bio"></p><div id="links"></div>
+<section id="mektup" aria-label="Müellife bir mektup">
+<button type="button" id="openLetter" aria-controls="paper" aria-expanded="false">Müellife Bir Mektup</button>
+<div id="paper" hidden></div>
+<template id="stationery">
+<form id="letterForm" action="https://formspree.io/f/xgaydedr" method="post">
+<p>Bazı mektuplar Kaf Dağı'nın ardına kadar ulaşırmış.</p>
+<input type="hidden" name="subject" value="Kaf Dağı’nın ardından bir mektup">
+<label>Müstear adın (isteğe bağlı)<input name="name" maxlength="60" autocomplete="off" placeholder="İmzasız da olur…"></label>
+<label>Mektubun<textarea name="message" rows="5" required maxlength="2000" placeholder="Sevgili Dylasa…"></textarea></label>
+<small>Mektubun Formspree aracılığıyla Dylasa’ya iletilir. Sitede yayımlanmaz. Lütfen özel bilgilerini paylaşma.</small>
+<button type="submit">Mühürle ve Gönder</button>
+<output role="status" aria-live="polite"></output>
+</form>
+<div id="delivered" hidden tabindex="-1"><div class="envelope" aria-hidden="true"></div>
+<p>Mektubun yola çıktı. Umarım kuzgunlar adresi karıştırmazlar.</p>
+<button id="again" type="button">Yeni bir mektup yaz</button></div>
+</template>
+</section>
 <footer>☙ ✧ ❧</footer></main>
 <script type="application/json" id="data">{"bio":"Kaf Dağı'nın Ardına Hoş geldin..","items":[[0,"Kitappad","https://www.kitappad.com/dylasa"],[0,"Kitaptik","https://kitaptik.com/dylasa"],[0,"Wattpad","https://www.wattpad.com/user/TimelessBloomingBud"],[0,"Tabelasızlar",""],[2,"YouTube","https://www.youtube.com/@dylasa"],[2,"Instagram","https://www.instagram.com/dylasa.art/"],[1,"Katre’nin Tuhaf Meseleleri",""],[1,"Kuzgunlar Çağırdığında",""],[1,"Eksi Sonsuz",""],[1,"Aynadan Öte",""],[1,"Kelimelerin Otopsisi",""]]}</script>
 <script>
@@ -88,7 +133,7 @@ panel.append(' ');const save=el(panel,'button','index.html indir'),out=el(panel,
 save.onclick=()=>{
 let items=data.items.filter(r=>r[2]);
 if(!items.length||items.some(r=>!r[1]||!safe(r[2]))){out.textContent='Her bağlantı için bir ad ve https:// ile başlayan geçerli bir adres gir. En az bir adres gerekli.';return}
-let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
+let doc=document.documentElement.cloneNode(true);doc.querySelector('details').remove();doc.querySelector('#paper').replaceChildren();doc.querySelector('#paper').hidden=true;doc.querySelector('#openLetter').setAttribute('aria-expanded','false');doc.querySelector('#air').replaceChildren();doc.querySelector('#air').className='';doc.querySelector('main svg').classList.remove('lit');doc.querySelector('#links').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(data).replaceAll('<',String.fromCharCode(92)+'u003c');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);out.textContent='GitHub’a son indirdiğin dosyayı index.html adıyla yükle.'}
 }
 </script><script>
@@ -135,5 +180,45 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
     const anim=dot.animate([{opacity:0,transform:'scale(.4)'},{opacity:.94,offset:.16,transform:'scale(1)'},{opacity:0,transform:'translate('+(rand()*20-10)+'px,'+(10+rand()*18)+'px) scale(.15)'}],450+rand()*350);
     anim.onfinish=anim.oncancel=()=>dot.remove();
   },{passive:true});
+})();
+</script><script>
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const toggle=byId('openLetter'),paper=byId('paper');
+ paper.append(byId('stationery').content.cloneNode(true));
+ const form=byId('letterForm'),done=byId('delivered'),btn=form.querySelector('button'),status=form.querySelector('output');
+ const note=form.elements.namedItem('message'),pen=form.elements.namedItem('name');
+ function openPaper(show){
+   toggle.setAttribute('aria-expanded',String(show));
+   paper.hidden=!show;
+ }
+ toggle.onclick=()=>openPaper(paper.hidden);
+ if(location.hash==='#mektup')openPaper(true);
+ window.addEventListener('hashchange',()=>{if(location.hash==='#mektup')openPaper(true)});
+ byId('again').onclick=()=>{done.hidden=true;form.hidden=false;note.focus()};
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   if(btn.disabled||form.hidden)return;
+   if(!note.value.trim()){status.textContent='Kâğıt hâlâ boş. Birkaç kelime yazmayı unuttun galiba.';note.focus();return}
+   const data=new FormData(form);
+   data.set('name',pen.value.trim()||'İmzasız');
+   btn.disabled=pen.readOnly=note.readOnly=true;
+   btn.textContent='Gönderiliyor…';status.textContent='';
+   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
+   try{
+     const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:abort.signal});
+     const result=await response.json();
+     if(!response.ok||result.errors?.length||result.error||result.ok===false){
+       status.textContent=response.status===429?'Şu an çok fazla mektup var. Biraz sonra yeniden dene.':'Mektup gönderilemedi. Yazdıkların burada, lütfen tekrar dene.';
+       return;
+     }
+     form.reset();form.hidden=true;done.hidden=false;
+     if(!paper.hidden)done.focus();
+   }catch{
+     status.textContent='Gönderimi doğrulayamadık. Mektubun hâlâ burada. Bağlantını kontrol edip yeniden deneyebilirsin.';
+   }finally{
+     clearTimeout(timer);btn.disabled=pen.readOnly=note.readOnly=false;btn.textContent='Mühürle ve Gönder';
+   }
+ };
 })();
 </script></body></html>
