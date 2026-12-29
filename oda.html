@@ -47,7 +47,16 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 #katreFrame{position:absolute;pointer-events:none;left:36.22%;top:11.48%;width:7.68%;height:16.62%;border-radius:7%;object-fit:cover;box-shadow:0 0 2px #170c08}
 #portraitLarge{width:min(58%,185px);height:auto;margin:0 auto 14px;border:2px solid #be905c;outline:1px solid #5b3024;outline-offset:3px}
 #portraitLarge:not([hidden]){display:block}
-</style><link rel="stylesheet" href="gece.css"></head>
+</style><link rel="stylesheet" href="gece.css"><style>
+#gooAlbum{padding:9px 14px;width:min(96vw,620px);max-width:96vw;max-height:96dvh;overscroll-behavior:contain}
+.gaRow{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.gaRow button,.gaRow a{min-height:44px;min-width:44px}
+#gaClose,#gaPrev,#gaNext{font-size:24px;padding:5px}
+#gaFull{display:block;padding:0;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+#gaImg{display:block;width:100%;height:auto;max-height:calc(94svh - 162px);min-height:155px;object-fit:contain;user-select:none}
+#gaPage{font-style:italic;color:#ffe4bd}
+#gooAlbum .gaRow:last-child{border-top:1px solid #996547;font-size:15px}
+</style></head>
 <body>
 <nav><a href="./">← Kaf Dağı’na dön</a><div><button id="mute" aria-pressed="false">Ses açık</button><input id="volume" aria-label="Ses seviyesi" type="range" value="42" min="0" max="100"></div></nav>
 <header><h1>Müellifin Yasaklı Odası</h1><p>“Şimdi söyle bakalım, sana o elmayı ısırabileceğini kim söyledi?”</p></header>
@@ -83,8 +92,14 @@ h2{font:normal 30px Georgia;margin:9px 0 18px}dialog p{white-space:pre-line;text
 <g fill="url(#ribbon)"><path d="M91 171C65 151 60 153 62 176S66 196 91 181C117 198 124 197 122 173S113 153 91 171Z"/><path d="M78 171L88 175L78 177M104 170L96 175L103 177"/><ellipse cx="91" cy="175" rx="7" ry="8"/></g>
 </g></g></svg></button></div></div>
 <div class="tools"><button id="clues" aria-pressed="false">✧ İpuçları</button><button id="gram">▷ Gramofon</button><button id="count">Goo · 0/5</button></div>
-<span id="phaseNote"></span><p id="guide" role="status">Eşyalara dokun. Goo’yu beş kez bulursan sana bir şey göstereceğim.</p>
+<span id="phaseNote"></span><p id="guide" role="status">Eşyalara dokun. Goo’yu beş kez bul, şapkasında ne sakladığını gör.</p>
 </main>
+<dialog id="gooAlbum" aria-label="Katre’nin Tuhaf Meseleleri karakter kartları">
+<div class="gaRow"><strong>Goo’nun sakladığı kartlar</strong><button id="gaClose" aria-label="Kapat">×</button></div>
+<a id="gaFull" target="_blank" rel="noopener" aria-label="Kartı yeni sekmede tam boy aç"><img id="gaImg" alt=""></a>
+<div class="gaRow"><button id="gaPrev" aria-label="Önceki kart">←</button><span id="gaPage" aria-live="polite"></span><button id="gaNext" aria-label="Sonraki kart">→</button></div>
+<div class="gaRow"><a id="gaSave" download>Kartı indir</a><button id="gaReplay">Yeniden oyna</button></div>
+</dialog>
 <dialog id="card" aria-labelledby="heading"><button id="dismiss" aria-label="Kapat">×</button><div id="kicker"></div><h2 id="heading"></h2><img id="portraitLarge" src="katre.webp" alt="Katre" hidden><p id="copy"></p><div id="actions"></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
@@ -163,13 +178,35 @@ $('clues').onclick=()=>{let on=room.classList.toggle('clues');$('clues').setAttr
 const places=[[23,23,'Kitapların arasında.'],[86,38,'Pencereden dışarı bakıyor.'],[49,72,'Masanın altından bir tıkırtı geliyor.'],[74,74,'Çekmecelerin sağında.'],[35,41,'Mumun solunda.'],[62,84,'Halının üstünde.'],[5,59,'Kapı eşiğinde.'],[96,49,'Koltuğun arkasında.']];
 for(let i=places.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[places[i],places[j]]=[places[j],places[i]]}
 let score=Math.min(5,Math.max(0,parseInt(get('gooFound','0'),10)||0));
-function reward(){
- show('Goo’nun sakladığı not','Saklambaç meselesi','Goo’yu beş kere buldum. Altıncıda saklanma sırası bendeydi.\n\nDolaba girdim. Kapıyı örttüm. İçerisi pek karanlıktı.\n\nBir müddet sonra solumda iki beyaz göz açıldı.\n\n“Goo, sen de saklanırsan bizi kim bulacak?”\n\nGoo dolabın kapağına üç kere vurdu.\n\nDışarıdan Ruya’nın sesi geldi.\n\n“İkiniz de paltomun üstünden kalkar mısınız?”',[['Yeniden oyna',()=>{score=0;card.close();places.push(places.shift());place()}]]);
+const ga=$('gooAlbum'),gaNames=['Goo','Katre','Ruya','Bernard'];
+let gaIndex=0,gaStart=null,gaSwiped=false;
+function gaTurn(n){
+ gaIndex=(n+gaNames.length)%gaNames.length;
+ const name=gaNames[gaIndex],url='kart-'+name.toLowerCase()+'.webp';
+ $('gaImg').alt='Katre’nin Tuhaf Meseleleri — '+name;
+ $('gaImg').src=$('gaFull').href=$('gaSave').href=url;
+ $('gaPage').textContent=name+'  ·  '+(gaIndex+1)+' / '+gaNames.length;
 }
+function reward(){
+ gaTurn(0);ga.showModal();ga.scrollTop=0;
+}
+$('gaClose').onclick=()=>ga.close();
+$('gaPrev').onclick=()=>gaTurn(gaIndex-1);
+$('gaNext').onclick=()=>gaTurn(gaIndex+1);
+ga.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();gaTurn(gaIndex+(e.key==='ArrowLeft'?-1:1))}};
+$('gaFull').ontouchstart=e=>{gaStart=e.touches.length===1?e.touches[0]:null;gaSwiped=false};
+$('gaFull').ontouchend=e=>{
+ if(!gaStart)return;
+ const end=e.changedTouches[0],dx=end.clientX-gaStart.clientX,dy=end.clientY-gaStart.clientY;
+ gaStart=null;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){gaSwiped=true;gaTurn(gaIndex+(dx<0?1:-1))}
+};
+$('gaFull').onclick=e=>{if(gaSwiped&&e.detail){e.preventDefault();gaSwiped=false}};
+$('gaReplay').onclick=()=>{score=0;ga.close();places.push(places.shift());place()};
 function place(){
  save('gooFound',score);find.hidden=score===5;
- $('count').textContent=score===5?'Goo · 5/5 ✦ Notu oku':'Goo · '+score+'/5';
- if(score===5){guide.textContent='Goo şapkasının içinden bir kâğıt çıkardı.';return}
+ $('count').textContent=score===5?'Goo · 5/5 ✦ Albümü aç':'Goo · '+score+'/5';
+ if(score===5){guide.textContent='Goo şapkasından dört kart çıkardı.';return}
  const [x,y]=places[score];pos(find,x,y);
  if(score)guide.textContent='Yakaladın! Şimdi nerede saklanıyor acaba?';
 }
@@ -280,4 +317,5 @@ deck.onclick=openDeck;
 })();
 </script>
 <script src="astronomy.js"></script><script src="gece.js"></script></body></html>
+
 
