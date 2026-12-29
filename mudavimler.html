@@ -88,7 +88,7 @@ dialog p{white-space:pre-line;text-align:left;line-height:1.6}dialog button{colo
      try{
        const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(phrase.value.trim()));
        const code=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
-       if(code!=='db777ec896d7adfac1e44370cad4e38d6524fc196489ee8b2fa425dfbfa5d7d7'){answer.textContent='Olmadı. Bir daha dene.';phrase.select();return}
+       if(code!=='a63b6dbcfe868ff1223c65d12376ea4f01a7eaf0b315d1902553cd557581fbf1'){answer.textContent='Olmadı. Bir daha dene.';phrase.select();return}
        localStorage.setItem('dylasa.gold.v1','yes');wipe();
        find('verify').hidden=true;find('verify').style.display='none';
        find('gateTitle').textContent='Altın anahtar';
