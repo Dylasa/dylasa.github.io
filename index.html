@@ -139,24 +139,25 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 #brass.gold svg{filter:brightness(1.24) saturate(1.35) drop-shadow(0 0 8px #ffcb55aa)}#brass.gold stop{stop-color:#ffd345}#brass.gold stop:nth-child(odd){stop-color:#fff5aa}#brass.gold span{color:#ffdd77}
 </style><link rel="stylesheet" href="gece.css"><style>
 #kitaplik{max-width:470px;margin:30px auto 0;position:relative;container-type:inline-size}
-#kitaplik .books{display:flex;align-items:flex-end;justify-content:center;gap:1%;width:100%;aspect-ratio:1;padding:0 13% 19%;position:relative;isolation:isolate}
-#kitaplik .books::before{content:"";position:absolute;inset:0;z-index:-1;background:url(kitaplik.webp) center/cover;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20360%22%3E%3Cpath%20fill%3D%22white%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4%20303L11%20284V112L5%2085H14V81H19V85H14L5%2058H11V35H21V55H27V41Q27%2022%2041%2024Q68%2043%2084%2011Q137%2016%20159%204Q180%20-3%20201%204Q223%2016%20276%2011Q292%2043%20319%2024Q333%2022%20333%2041V55H339V35H349V58H355L346%2085H341V81H346V85H355L349%20112V284L356%20303V354H321V347H39V354H4ZM34%20279V111L39%2087Q42%2066%2059%2077Q73%2057%20113%2072Q156%2048%20180%2080Q204%2048%20247%2072Q287%2057%20301%2077Q318%2066%20321%2087L326%20111V279Q180%20282%2034%20279Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:saturate(.68) brightness(.85);pointer-events:none}
-#kitaplik .wick{position:absolute;left:4.5%;top:6%;width:1.25%;height:3.9%;background:linear-gradient(#ffaf43,#ffffda 67%,#ffd45e);border-radius:85% 15% 60% 40% / 80% 45% 55% 20%;transform-origin:center bottom;box-shadow:0 0 4px 1px #ffb534,0 0 12px 4px #ff8e20bb,0 0 29px 10px #ff682855;animation:wick 1.73s ease-in-out infinite alternate;pointer-events:none}
-#kitaplik .wick:last-child{left:95.5%;animation-delay:-1.24s;animation-duration:2.13s}
+#kitaplik .shelfParts{position:absolute;width:0;height:0}
+#kitaplik .books{display:flex;align-items:flex-end;justify-content:center;gap:.7%;width:100%;padding:0 16% 13.2%;height:62cqw;position:relative;isolation:isolate}
+#kitaplik .stand{width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 4px 5px #08041088)}
+#kitaplik .wick{position:absolute;left:10.8%;top:34.5%;width:1.32%;height:6.1%;background:linear-gradient(#ffaf43,#ffffda 67%,#ffd45e);border-radius:85% 15% 60% 40% / 80% 45% 55% 20%;transform-origin:center bottom;box-shadow:0 0 4px 1px #ffb534,0 0 12px 4px #ff8e20bb,0 0 29px 10px #ff682855;animation:wick 1.73s ease-in-out infinite alternate;pointer-events:none}
+#kitaplik .wick:last-child{left:89.2%;animation-delay:-1.24s;animation-duration:2.13s}
 @keyframes wick{0%,65%{transform:translateX(-50%) rotate(-7deg) scaleY(.9);opacity:.86}21%,81%{transform:translateX(-50%) rotate(8deg) scaleY(1.12);opacity:1}38%,100%{transform:translateX(-50%) rotate(2deg) scaleY(.96);opacity:.94}47%{transform:translateX(-50%) rotate(-11deg) scaleY(.81);opacity:.78}}
 @media(prefers-reduced-motion:reduce){#kitaplik .wick{animation:none;transform:translateX(-50%)}}
-#kitaplik .books+.books{margin-top:-3%}
-#kitaplik button{height:48cqw;width:12.6cqw;min-width:0;position:relative;display:grid;place-items:center;border:1px solid #391410;padding:0;margin:0;border-radius:1.2cqw 1.2cqw .5cqw .5cqw;box-shadow:inset 0 0 0 1px #ffce8544,4px 0 5px #10060599,0 3px 4px #130402;transition:transform .4s,filter .4s;background:linear-gradient(90deg,#170406,#671125 10%,#993342 30%,#63091c 65%,#26040a 96%);color:#ffe0a6;transform-origin:center bottom}
-#kitaplik button:nth-child(even){height:51cqw;width:13.5cqw;color:#ff5a47;background:linear-gradient(90deg,#000,#111 12%,#383333 26%,#100e0e 55%,#010101)}
-#kitaplik button:before,#kitaplik button:after{position:absolute;content:'✥';width:100%;top:4%;font:4.3cqw/1.3 Georgia;border-block:3px double #db9c54;box-shadow:0 2px 3px #170405;letter-spacing:0}
+#kitaplik .books+.books{margin-top:2%}
+#kitaplik button{height:40cqw;width:11cqw;min-width:0;position:relative;display:grid;place-items:center;border:1px solid #391410;padding:0;margin:0;border-radius:1.2cqw 1.2cqw .5cqw .5cqw;box-shadow:inset 0 0 0 1px #ffce8544,4px 0 5px #10060599,0 3px 4px #130402;transition:transform .4s,filter .4s;background:linear-gradient(90deg,#170406,#671125 10%,#993342 30%,#63091c 65%,#26040a 96%);color:#ffe0a6;transform-origin:center bottom}
+#kitaplik button:nth-child(even){height:43cqw;width:11.6cqw;color:#ff5a47;background:linear-gradient(90deg,#000,#111 12%,#383333 26%,#100e0e 55%,#010101)}
+#kitaplik button:before,#kitaplik button:after{position:absolute;content:'✥';width:100%;top:4%;font:3.6cqw/1.3 Georgia;border-block:3px double #db9c54;box-shadow:0 2px 3px #170405;letter-spacing:0}
 #kitaplik button:after{top:auto;bottom:4%;content:'❦'}
-#kitaplik button:nth-child(even):before{content:'∞';font-size:5cqw}
+#kitaplik button:nth-child(even):before{content:'∞';font-size:4cqw}
 #kitaplik button:nth-child(even):after{content:'♤'}
 #kitaplik button:hover,#kitaplik button:focus-visible{transform:translateY(-3%) scale(1.07);z-index:2;filter:brightness(1.28)}
 #kitaplik button .bookskin{display:none}
-#kitaplik .spine{writing-mode:vertical-rl;transform:rotate(180deg);font:normal 3.65cqw/1.07 Georgia;text-align:center;position:absolute;inset:19% 0;height:62%;display:flex;align-items:center;justify-content:center;text-shadow:1px 1px 2px black}
-#kitaplik button:nth-child(even) .spine{font-size:4.45cqw;letter-spacing:.07em}
-#kitaplik>small{display:block;margin-top:10px;color:#deb895;font:italic 15px Georgia}
+#kitaplik .spine{writing-mode:vertical-rl;transform:rotate(180deg);font:normal 3.36cqw/1.1 Georgia;text-align:center;position:absolute;inset:19% 0;height:62%;display:flex;align-items:center;justify-content:center;text-shadow:1px 1px 2px black}
+#kitaplik button:nth-child(even) .spine{font-size:3.8cqw;letter-spacing:.07em}
+#kitaplik>small{display:block;margin-top:3px;color:#deb895;font:italic 15px Georgia}
 #okur .desk{cursor:grab;user-select:none;-webkit-user-select:none}
 #okur .desk:active{cursor:grabbing}
 #okur .desk img{pointer-events:none}
@@ -332,7 +333,36 @@ html:has(#okur[open]){overflow:hidden}
 <button id="again" type="button">Bir mektup daha yaz</button></div>
 </template>
 </section>
-<section id="kitaplik" aria-label="Kitaplık"><h2>KİTAPLIK</h2><div class="books"><button type="button" aria-label="Katre’nin Tuhaf Meseleleri kitabını aç"><span class="bookskin "><svg viewBox="0 0 120 168" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 15Q22 15 22 7H106Q106 15 114 15V153Q106 153 106 161H22Q22 153 14 153Z"/><rect x="17" y="10" width="94" height="148" opacity=".4"/><path d="M34 133H57L64 129L71 133H94M64 125V132"/><path d="M37 122Q18 101 36 86M91 122Q110 101 92 86M44 121Q37 110 49 103Q34 97 45 85Q32 70 51 75L54 81Q64 78 74 81L77 75Q96 70 83 85Q94 97 79 103Q91 110 84 121Z" fill="#57202a"/><path d="M54 91h2m16 0h2M61 97l3 2 3-2" stroke-width="3"/><path d="M64 118Q48 103 64 108Q80 103 64 118" fill="#dd3641"/></g></svg><strong>Katre’nin<br>Tuhaf<br>Meseleleri</strong><small>Dylasa</small></span></button><button type="button" aria-label="Eksi Sonsuz kitabını aç"><span class="bookskin dark"><svg viewBox="0 0 120 168" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 15Q22 15 22 7H106Q106 15 114 15V153Q106 153 106 161H22Q22 153 14 153Z"/><rect x="17" y="10" width="94" height="148" opacity=".4"/><path d="M34 133H57L64 129L71 133H94M64 125V132"/><circle cx="64" cy="91" r="32" stroke-dasharray="1 3"/><path d="M64 91C21 43 21 139 64 91S107 139 64 91" stroke-width="3"/><path d="M52 65Q65 81 76 65Q64 89 52 65M64 103V119M59 111H69"/></g></svg><strong>Eksi<br>Sonsuz</strong><small>Dylasa</small></span></button></div><small>Okumak için bir kitap seç.</small></section>
+<section id="kitaplik" aria-label="Kitaplık"><h2>KİTAPLIK</h2><svg class="shelfParts" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="brassRail" x2="0" y2="100%"><stop stop-color="#ffe2a3"/><stop offset=".28" stop-color="#a57142"/><stop offset=".6" stop-color="#60332c"/><stop offset=".82" stop-color="#e5b778"/><stop offset="1" stop-color="#583026"/></linearGradient>
+<linearGradient id="wax"><stop stop-color="#854235"/><stop offset=".34" stop-color="#ffd796"/><stop offset=".7" stop-color="#e4a864"/><stop offset="1" stop-color="#6d3226"/></linearGradient>
+<linearGradient id="walnut" x2="0" y2="100%"><stop stop-color="#32131e"/><stop offset=".46" stop-color="#552430"/><stop offset=".53" stop-color="#381820"/><stop offset="1" stop-color="#1d1017"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#ffb450" stop-opacity=".32"/><stop offset="1" stop-color="#ee8738" stop-opacity="0"/></radialGradient>
+<g id="taper">
+<circle cy="119" r="53" fill="url(#warm)"/>
+<path fill="url(#wax)" d="M-9 131Q0 127 9 131V191H-9Z"/>
+<path fill="#ffda9a" d="M-9 131Q0 128 9 131V149Q6 156 6 145V139Q1 132 -1 138T-5 137L-9 136Z"/>
+<path stroke="#441627" d="M0 131L-1 123"/>
+<g fill="url(#brassRail)" stroke="#be8953" stroke-width=".7">
+<path d="M-21 187H21Q20 193 8 195Q7 203 3 204V222Q3 231 20 234L23 239H-23L-20 234Q-3 231-3 222V204Q-7 203-8 195Q-20 193-21 187Z"/>
+<ellipse cy="212" rx="6" ry="4"/><ellipse cy="241" rx="27" ry="3"/></g>
+<path d="M-15 188Q-34 184-26 204Q-21 212-13 206Q-9 200-16 198" stroke="#dea767" stroke-width="2" fill="none"/>
+</g>
+<g id="sprig" fill="none" stroke="#bc905b" stroke-width="1.3">
+<path d="M231 264Q210 246 183 262T127 261Q101 251 80 261T31 258M192 258Q170 253 164 264T179 267Q185 262 178 261M93 258Q64 258 60 274Q46 269 49 261"/>
+<path fill="#c5975c" stroke="none" d="M209 256Q204 246 185 251Q193 257 209 256M218 260Q202 270 193 265Q199 259 218 260M145 266Q135 253 120 254Q130 264 145 266M123 260Q103 258 94 273Q111 271 123 260M74 262Q59 251 43 255Q52 261 74 262"/>
+<g fill="#efca91" stroke="none"><use href="#star" transform="translate(151 259) scale(.62)"/><circle cx="26" cy="256" r="2"/><circle cx="89" cy="266" r="2"/></g></g>
+<g id="appleStand">
+<use href="#taper" transform="translate(54 0)"/><use href="#taper" transform="translate(446 0) scale(-1 1)"/>
+<path d="M9 245L29 235H471L491 245Z" fill="#4d2530" stroke="#a37651"/>
+<path d="M13 247H487L469 257V270Q470 279 456 279H44Q30 279 31 270V257Z" fill="url(#walnut)" stroke="#af8050"/>
+<rect x="6" y="244" width="488" height="8" rx="4" fill="url(#brassRail)"/>
+<use href="#sprig"/><use href="#sprig" transform="translate(500 0) scale(-1 1)"/>
+<circle cx="250" cy="263" r="25" fill="#240f1c" stroke="#dfb172" stroke-width="2"/><circle cx="250" cy="263" r="21" stroke="#ddb178" stroke-dasharray="1 3" fill="none"/>
+<use href="#apple" transform="translate(210.4 236) scale(.36)" stroke="#dfb172"/>
+<use href="#star" transform="translate(250 297) scale(.64)" fill="#deb072"/>
+</g></defs></svg>
+<div class="books"><button type="button" aria-label="Katre’nin Tuhaf Meseleleri kitabını aç"><span class="bookskin "><svg viewBox="0 0 120 168" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 15Q22 15 22 7H106Q106 15 114 15V153Q106 153 106 161H22Q22 153 14 153Z"/><rect x="17" y="10" width="94" height="148" opacity=".4"/><path d="M34 133H57L64 129L71 133H94M64 125V132"/><path d="M37 122Q18 101 36 86M91 122Q110 101 92 86M44 121Q37 110 49 103Q34 97 45 85Q32 70 51 75L54 81Q64 78 74 81L77 75Q96 70 83 85Q94 97 79 103Q91 110 84 121Z" fill="#57202a"/><path d="M54 91h2m16 0h2M61 97l3 2 3-2" stroke-width="3"/><path d="M64 118Q48 103 64 108Q80 103 64 118" fill="#dd3641"/></g></svg><strong>Katre’nin<br>Tuhaf<br>Meseleleri</strong><small>Dylasa</small></span></button><button type="button" aria-label="Eksi Sonsuz kitabını aç"><span class="bookskin dark"><svg viewBox="0 0 120 168" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 15Q22 15 22 7H106Q106 15 114 15V153Q106 153 106 161H22Q22 153 14 153Z"/><rect x="17" y="10" width="94" height="148" opacity=".4"/><path d="M34 133H57L64 129L71 133H94M64 125V132"/><circle cx="64" cy="91" r="32" stroke-dasharray="1 3"/><path d="M64 91C21 43 21 139 64 91S107 139 64 91" stroke-width="3"/><path d="M52 65Q65 81 76 65Q64 89 52 65M64 103V119M59 111H69"/></g></svg><strong>Eksi<br>Sonsuz</strong><small>Dylasa</small></span></button></div><small>Okumak için bir kitap seç.</small></section>
 <dialog id="okur" aria-label="Kitap okuyucu"><div class="bar"><select id="chapters" aria-label="Bölüm seç"></select><button id="paperSound" aria-pressed="true" aria-label="Sayfa sesi">Ses açık</button><button id="shelve" aria-label="Kitabı rafa kaldır">×</button></div><div class="desk"></div><div class="bar"><button id="backPage" aria-label="Önceki sayfa">←</button><span id="folio" aria-live="polite"></span><button id="nextPage" aria-label="Sonraki sayfa">→</button></div></dialog><footer id="secret">
 <button type="button" id="keyhole" aria-label="Anahtar deliğinden bak" aria-expanded="false" aria-controls="whisper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="keyholeMetal" x2=".6" y2="1"><stop stop-color="#ffdf9d"/><stop offset=".5" stop-color="#b17b48"/><stop offset="1" stop-color="#f6ce8a"/></linearGradient></defs><path fill="url(#keyholeMetal)" stroke="#f7d295" d="M24 2Q28 9 34 9Q32 14 40 19Q36 29 39 36Q31 39 32 46L24 54L16 46Q17 39 9 36Q12 29 8 19Q16 14 14 9Q20 9 24 2Z"/><path fill="#180d14" stroke="#704327" stroke-width="1.6" d="M20 27A7 7 0 1 1 28 27L32 40H16Z"/><path stroke="#664021" stroke-width="2.5" stroke-linecap="round" d="M24 10v.1M24 46v.1"/></svg></button>
 <span id="whisper" role="status">Buraya kadar indiğine göre burnunu sokmaman gereken meselelere karşı hususi bir alakan var.</span>
@@ -832,6 +862,7 @@ Array.from(shelf.children).forEach((btn,i)=>{
  const label=document.createElement('span');label.className='spine';label.textContent=books[i];btn.append(label)
 });
 for(const row of document.querySelectorAll('#kitaplik .books')){
+ row.insertAdjacentHTML('beforeend','<svg class="stand" viewBox="0 0 500 310" aria-hidden="true"><use href="#appleStand"/></svg>');
  for(let i=0;i<2;i++){const flame=document.createElement('i');flame.className='wick';flame.setAttribute('aria-hidden','true');row.append(flame)}
 }
 document.querySelectorAll('#kitaplik button').forEach((btn,i)=>btn.onclick=async()=>{
