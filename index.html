@@ -139,7 +139,12 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 #brass.gold svg{filter:brightness(1.24) saturate(1.35) drop-shadow(0 0 8px #ffcb55aa)}#brass.gold stop{stop-color:#ffd345}#brass.gold stop:nth-child(odd){stop-color:#fff5aa}#brass.gold span{color:#ffdd77}
 </style><link rel="stylesheet" href="gece.css"><style>
 #kitaplik{max-width:470px;margin:30px auto 0;position:relative;container-type:inline-size}
-#kitaplik .books{display:flex;align-items:flex-end;justify-content:center;gap:1%;width:100%;aspect-ratio:1;padding:0 13% 19%;background:url(kitaplik.webp) center/100% 100% no-repeat;isolation:isolate;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+#kitaplik .books{display:flex;align-items:flex-end;justify-content:center;gap:1%;width:100%;aspect-ratio:1;padding:0 13% 19%;position:relative;isolation:isolate}
+#kitaplik .books::before{content:"";position:absolute;inset:0;z-index:-1;background:url(kitaplik.webp) center/cover;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20360%22%3E%3Cpath%20fill%3D%22white%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4%20303L11%20284V112L5%2085H14V81H19V85H14L5%2058H11V35H21V55H27V41Q27%2022%2041%2024Q68%2043%2084%2011Q137%2016%20159%204Q180%20-3%20201%204Q223%2016%20276%2011Q292%2043%20319%2024Q333%2022%20333%2041V55H339V35H349V58H355L346%2085H341V81H346V85H355L349%20112V284L356%20303V354H321V347H39V354H4ZM34%20279V111L39%2087Q42%2066%2059%2077Q73%2057%20113%2072Q156%2048%20180%2080Q204%2048%20247%2072Q287%2057%20301%2077Q318%2066%20321%2087L326%20111V279Q180%20282%2034%20279Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:saturate(.68) brightness(.85);pointer-events:none}
+#kitaplik .wick{position:absolute;left:4.5%;top:6%;width:1.25%;height:3.9%;background:linear-gradient(#ffaf43,#ffffda 67%,#ffd45e);border-radius:85% 15% 60% 40% / 80% 45% 55% 20%;transform-origin:center bottom;box-shadow:0 0 4px 1px #ffb534,0 0 12px 4px #ff8e20bb,0 0 29px 10px #ff682855;animation:wick 1.73s ease-in-out infinite alternate;pointer-events:none}
+#kitaplik .wick:last-child{left:95.5%;animation-delay:-1.24s;animation-duration:2.13s}
+@keyframes wick{0%,65%{transform:translateX(-50%) rotate(-7deg) scaleY(.9);opacity:.86}21%,81%{transform:translateX(-50%) rotate(8deg) scaleY(1.12);opacity:1}38%,100%{transform:translateX(-50%) rotate(2deg) scaleY(.96);opacity:.94}47%{transform:translateX(-50%) rotate(-11deg) scaleY(.81);opacity:.78}}
+@media(prefers-reduced-motion:reduce){#kitaplik .wick{animation:none;transform:translateX(-50%)}}
 #kitaplik .books+.books{margin-top:-3%}
 #kitaplik button{height:48cqw;width:12.6cqw;min-width:0;position:relative;display:grid;place-items:center;border:1px solid #391410;padding:0;margin:0;border-radius:1.2cqw 1.2cqw .5cqw .5cqw;box-shadow:inset 0 0 0 1px #ffce8544,4px 0 5px #10060599,0 3px 4px #130402;transition:transform .4s,filter .4s;background:linear-gradient(90deg,#170406,#671125 10%,#993342 30%,#63091c 65%,#26040a 96%);color:#ffe0a6;transform-origin:center bottom}
 #kitaplik button:nth-child(even){height:51cqw;width:13.5cqw;color:#ff5a47;background:linear-gradient(90deg,#000,#111 12%,#383333 26%,#100e0e 55%,#010101)}
@@ -726,15 +731,26 @@ function wake(){
 }
 function rustle(){
  if(!audio||$('paperSound').getAttribute('aria-pressed')==='false')return;
- const t=audio.currentTime,rate=audio.sampleRate;
- const buf=audio.createBuffer(1,Math.floor(rate*.62),rate),v=buf.getChannelData(0);
- for(let j=0;j<v.length;j++){const x=j/rate;v[j]=(Math.random()*2-1)*(.7+.3*Math.sin(140*x+Math.sin(270*x)))}
- const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
- src.buffer=buf;filter.type='bandpass';filter.Q.value=.65;
- filter.frequency.setValueAtTime(900,t);filter.frequency.exponentialRampToValueAtTime(3900,t+.17);filter.frequency.exponentialRampToValueAtTime(480,t+.55);
- const level=Number($('loudness')?.value??45)/100;
- for(const [at,g] of [[0,0],[.048,.09],[.11,.025],[.21,.16],[.4,.03],[.48,.11],[.61,0]])gain.gain.linearRampToValueAtTime(g*level,t+at);
- src.connect(filter).connect(gain).connect(audio.destination);src.start()
+ const t=audio.currentTime,rate=audio.sampleRate,level=Number($('loudness')?.value??42)/100;
+ if(!level)return;
+ const buf=audio.createBuffer(1,Math.ceil(rate*.54),rate),v=buf.getChannelData(0);
+ for(let j=0;j<v.length;j++)v[j]=Math.random()*2-1;
+ function brush(at,duration,hz,amount){
+  const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
+  src.buffer=buf;filter.type='bandpass';filter.Q.value=.86;filter.frequency.value=hz*(.92+Math.random()*.16);
+  const start=t+at;
+  gain.gain.setValueAtTime(0,start);
+  gain.gain.linearRampToValueAtTime(amount*level,start+duration*.26);
+  gain.gain.exponentialRampToValueAtTime(.00001,start+duration);
+  src.connect(filter).connect(gain).connect(audio.destination);src.start(start,Math.random()*.05,duration)
+ }
+ brush(.01,.21,1250,.026);
+ brush(.10,.38,1900,.041);
+ brush(.16,.19,3100,.012);
+ brush(.25,.23,1180,.022);
+ brush(.415,.145,640,.034);
+ brush(.46,.12,930,.014);
+
 }
 $('paperSound').onclick=()=>{const b=$('paperSound'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Ses açık':'Ses kapalı';if(on)wake()};
 function begin(dir){
@@ -815,6 +831,9 @@ Array.from(shelf.children).forEach((btn,i)=>{
  if(bay!==shelf)bay.append(btn);
  const label=document.createElement('span');label.className='spine';label.textContent=books[i];btn.append(label)
 });
+for(const row of document.querySelectorAll('#kitaplik .books')){
+ for(let i=0;i<2;i++){const flame=document.createElement('i');flame.className='wick';flame.setAttribute('aria-hidden','true');row.append(flame)}
+}
 document.querySelectorAll('#kitaplik button').forEach((btn,i)=>btn.onclick=async()=>{
  const token=++session;source=btn;which=i;index=0;busy=true;data=null;
  const from=btn.getBoundingClientRect();d.classList.toggle('ebony',!!i);toc.disabled=true;toc.replaceChildren(new Option('Kitap açılıyor…'));desk.replaceChildren();$('folio').textContent='';d.showModal();
