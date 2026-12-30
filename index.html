@@ -137,7 +137,61 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 #brass:focus-visible{outline:1px solid #e3b479}
 @media(prefers-reduced-motion:no-preference){#brass:not([hidden]) svg{animation:gift .95s ease-out}@keyframes gift{from{transform:translateY(-14px) rotate(-28deg);opacity:0}70%{transform:rotate(8deg)}}}
 #brass.gold svg{filter:brightness(1.24) saturate(1.35) drop-shadow(0 0 8px #ffcb55aa)}#brass.gold stop{stop-color:#ffd345}#brass.gold stop:nth-child(odd){stop-color:#fff5aa}#brass.gold span{color:#ffdd77}
-</style><link rel="stylesheet" href="gece.css"></head>
+</style><link rel="stylesheet" href="gece.css"><style>
+#kitaplik{margin:30px auto 0;max-width:460px;position:relative;background:radial-gradient(ellipse at bottom,#8b49304a,transparent 70%)}
+#kitaplik .books{display:flex;justify-content:center;gap:9%;align-items:flex-end;padding-top:12px}
+#kitaplik button{width:29%;position:relative;border:0;background:none;padding:0;margin:0;transform:perspective(600px) rotateY(-9deg);transition:transform .32s;filter:drop-shadow(6px 2px 4px #090408)}
+#kitaplik button:hover,#kitaplik button:focus-visible{transform:translateY(-10px) rotate(-3deg)}
+.bookskin{display:block;width:100%;aspect-ratio:5/7;position:relative;border-radius:5% 2% 2% 5%;box-shadow:inset 0 0 0 1px #d1a66888,3px 0 #dabd8d,5px 0 #472229;background:linear-gradient(90deg,#16071199,#fff4ce30 5%,#17091899 8%,transparent 12%,transparent 90%,#13050d55),radial-gradient(ellipse at top,#ab4141,#620f28 68%,#350f1f);container-type:inline-size}
+.bookskin.dark{background:linear-gradient(90deg,#070410,#fff4ce33 5%,#02041099 8%,transparent 12%),radial-gradient(ellipse at top,#344260,#121329 65%,#080712)}
+.bookskin svg{width:100%;height:100%;color:#f8d394}
+.bookskin strong,.bookskin small{position:absolute;left:10%;width:86%;top:12%;font:normal 14cqw/1.04 Georgia;color:#ffdfab;text-shadow:0 1px 2px #120411;text-align:center}
+.bookskin small{top:83%;font:italic 9cqw Georgia;letter-spacing:.05em}
+#kitaplik .plank{position:relative;height:18px;border-radius:3px;background:repeating-linear-gradient(177deg,transparent 0 4px,#18090744 5px 6px),linear-gradient(#ffcc83,#86462c 23%,#442018 26%,#75371d 70%,#39191a 73%,#ac6b3e);box-shadow:0 8px 12px #090309,0 -4px 0 #955536}
+#kitaplik .twig{position:absolute;width:24%;left:0;bottom:-8px;pointer-events:none}
+#kitaplik .twig.right{left:auto;right:0;transform:scaleX(-1)}
+#kitaplik .plank:after{content:'✧';position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);color:#ffe1a1;font-size:21px}
+#kitaplik>small{display:block;margin:17px auto 0;color:#deb895;font:italic 15px Georgia}
+html:has(#okur[open]){overflow:hidden}
+#okur{padding:0;border:none;background:none;color:#fae1b7;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+#okur[open]{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#okur::backdrop{background:radial-gradient(ellipse,#421e29e8,#0d0810fa);backdrop-filter:blur(6px)}
+#okur .bar{display:flex;align-items:center;justify-content:space-between;width:min(92vw,940px);gap:8px;font:15px Georgia}
+#okur button{border:1px solid #c4925566;background:#351822;color:#ffdfae;padding:5px 12px;margin:0;min-width:42px;min-height:42px;font:17px Georgia}
+#okur button:disabled{opacity:.36;cursor:default}
+#okur .desk{width:min(92vw,940px,125dvh);height:min(74dvh,calc(100dvh - 132px),670px);position:relative;perspective:1800px;touch-action:pan-y pinch-zoom;background:#58202a;border-radius:6px;box-shadow:0 0 0 6px #621629,0 0 0 7px #bf8955,0 22px 52px #000}
+#okur .leaf{position:absolute;top:0;bottom:0;width:50%;left:50%;padding:4% 5%;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-radius:1px 5px 6px 1px;text-align:left;color:#331d18;background:linear-gradient(90deg,#68472d70,transparent 10%,#fff4d957 55%,#b282451c 96%,#78431e33),repeating-linear-gradient(0deg,#fff5db26 0 1px,transparent 2px 4px),#f6e5bf;box-shadow:2px 2px #ab8559,3px 3px #f5e3bc,4px 5px #987455;overflow:hidden}
+#okur .verso{left:0;transform:scaleX(-1)}
+#okur .verso>*{transform:scaleX(-1)}
+#okur .prose{white-space:pre-line;overflow:auto;flex:1;font:clamp(17px,2.1vw,21px)/1.6 Georgia;scrollbar-width:thin}
+#okur .prose:first-letter{color:#802435;font-size:1.7em;line-height:1}
+#okur .leaf small{text-align:center;font:italic 14px Georgia;color:#77432d}
+#okur .flip{position:absolute;inset:0 0 0 50%;transform-origin:left;transform-style:preserve-3d;pointer-events:none}
+#okur .flip .leaf{left:0;width:100%;padding:8% 10%;backface-visibility:hidden}
+#okur .flip .back{transform:rotateY(180deg);background-color:#efdbb4}
+#okur .flight{position:absolute;z-index:4;pointer-events:none;transform-origin:left center}
+#okur .flight .bookskin{height:100%}
+#okur .solo{width:min(90vw,480px)}
+#okur .solo .leaf,#okur .solo .flip{width:100%;left:0}
+#okur .solo .leaf{padding:7%}
+@media(max-height:430px){#okur[open]{gap:6px}#okur .leaf,#okur .solo .leaf,#okur .flip .leaf{padding:8px 5%;gap:4px}#okur .desk{height:calc(100dvh - 106px)}}
+@media(prefers-reduced-motion:reduce){#kitaplik button{transition:none}}
+</style><style>.bookskin.dark{background:linear-gradient(90deg,#000,#333 5%,#000 9%,#121212 45%,#020202);box-shadow:inset 0 0 0 1px #833,3px 0 #460707,5px 0 #080808}
+.bookskin.dark :is(strong,small,svg){color:#ff5a50}
+#okur.ebony .desk{background:black;box-shadow:0 0 0 6px #171313,0 0 0 7px #842821,0 20px 45px #000}
+#okur.ebony .leaf{background:linear-gradient(90deg,#000,#101010 13%,#070707 75%,#000);color:#ff6262;box-shadow:2px 2px #381112,3px 4px #141010}
+#okur.ebony .leaf small,#okur.ebony .prose:first-letter{color:#ff4949}
+#okur #chapters{min-width:0;width:min(80%,390px);margin:0;background:#201018;color:#ffdfae;font:16px Georgia}
+#okur .frontis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font:italic 20px/1.35 Georgia;min-height:0}
+#okur .frontis img{width:100%;min-height:0;max-height:75%;object-fit:contain}
+#okur .prose{overflow-wrap:anywhere;white-space:pre-line;text-wrap:wrap}
+#okur .desk:not(.solo){min-width:min(92vw,700px)}
+#okur .flight .bookskin{overflow:hidden}
+#okur .flight svg{position:absolute;inset:0}
+#okur .flight strong{font-size:min(12cqw,7dvh)}
+#okur .flight small{font-size:min(8cqw,4dvh)}
+#okur .leaf{min-height:0}
+</style></head>
 <body>
 <aside id="music" aria-label="Müzik kutusu">
 <button type="button" id="musicIcon" aria-label="Müzik kutusu" aria-controls="musicPanel" aria-expanded="false" title="Müzik kutusu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 184" aria-hidden="true">
@@ -259,7 +313,8 @@ body.entering:after{content:"";position:fixed;inset:0;background:#0d080e;z-index
 <button id="again" type="button">Bir mektup daha yaz</button></div>
 </template>
 </section>
-<footer id="secret">
+<section id="kitaplik" aria-label="Kitaplık"><h2>KİTAPLIK</h2><div class="books"><button type="button" aria-label="Katre’nin Tuhaf Meseleleri kitabını aç"><span class="bookskin "><svg viewBox="0 0 120 168" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 15Q22 15 22 7H106Q106 15 114 15V153Q106 153 106 161H22Q22 153 14 153Z"/><rect x="17" y="10" width="94" height="148" opacity=".4"/><path d="M34 133H57L64 129L71 133H94M64 125V132"/><path d="M37 122Q18 101 36 86M91 122Q110 101 92 86M44 121Q37 110 49 103Q34 97 45 85Q32 70 51 75L54 81Q64 78 74 81L77 75Q96 70 83 85Q94 97 79 103Q91 110 84 121Z" fill="#57202a"/><path d="M54 91h2m16 0h2M61 97l3 2 3-2" stroke-width="3"/><path d="M64 118Q48 103 64 108Q80 103 64 118" fill="#dd3641"/></g></svg><strong>Katre’nin<br>Tuhaf<br>Meseleleri</strong><small>Dylasa</small></span></button><button type="button" aria-label="Eksi Sonsuz kitabını aç"><span class="bookskin dark"><svg viewBox="0 0 120 168" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M14 15Q22 15 22 7H106Q106 15 114 15V153Q106 153 106 161H22Q22 153 14 153Z"/><rect x="17" y="10" width="94" height="148" opacity=".4"/><path d="M34 133H57L64 129L71 133H94M64 125V132"/><circle cx="64" cy="91" r="32" stroke-dasharray="1 3"/><path d="M64 91C21 43 21 139 64 91S107 139 64 91" stroke-width="3"/><path d="M52 65Q65 81 76 65Q64 89 52 65M64 103V119M59 111H69"/></g></svg><strong>Eksi<br>Sonsuz</strong><small>Dylasa</small></span></button></div><div class="plank"><svg class="twig" viewBox="0 0 110 92" aria-hidden="true"><path d="M3 67Q47 91 108 80M26 75Q7 58 16 18M13 44Q29 27 43 32M105 80Q83 71 78 63" stroke="#c18d53" stroke-width="3" fill="none"/><g fill="#8c793c" stroke="#e9b570"><path d="M16 22Q-2 19 8 1Q24 8 16 22M25 34Q25 14 46 17Q42 34 25 34M62 81Q44 58 34 74Q45 89 62 81M79 78Q78 55 60 59Q59 72 79 78"/></g><g fill="#aa1e27" stroke="#ffbd71"><path d="M34 39C12 26 18 69 34 64C50 69 56 26 34 39M94 64C78 54 81 84 94 81C107 84 109 54 94 64"/></g><path d="M34 43L30 31M94 67L98 57M26 45L25 50M89 68L88 70" stroke="#ffe2a1" stroke-width="2" stroke-linecap="round"/></svg><svg class="twig right" viewBox="0 0 110 92" aria-hidden="true"><path d="M3 67Q47 91 108 80M26 75Q7 58 16 18M13 44Q29 27 43 32M105 80Q83 71 78 63" stroke="#c18d53" stroke-width="3" fill="none"/><g fill="#8c793c" stroke="#e9b570"><path d="M16 22Q-2 19 8 1Q24 8 16 22M25 34Q25 14 46 17Q42 34 25 34M62 81Q44 58 34 74Q45 89 62 81M79 78Q78 55 60 59Q59 72 79 78"/></g><g fill="#aa1e27" stroke="#ffbd71"><path d="M34 39C12 26 18 69 34 64C50 69 56 26 34 39M94 64C78 54 81 84 94 81C107 84 109 54 94 64"/></g><path d="M34 43L30 31M94 67L98 57M26 45L25 50M89 68L88 70" stroke="#ffe2a1" stroke-width="2" stroke-linecap="round"/></svg></div><small>Okumak için bir kitap seç.</small></section>
+<dialog id="okur" aria-label="Kitap okuyucu"><div class="bar"><select id="chapters" aria-label="Bölüm seç"></select><button id="shelve" aria-label="Kitabı rafa kaldır">×</button></div><div class="desk"></div><div class="bar"><button id="backPage" aria-label="Önceki sayfa">←</button><span id="folio" aria-live="polite"></span><button id="nextPage" aria-label="Sonraki sayfa">→</button></div></dialog><footer id="secret">
 <button type="button" id="keyhole" aria-label="Anahtar deliğinden bak" aria-expanded="false" aria-controls="whisper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="keyholeMetal" x2=".6" y2="1"><stop stop-color="#ffdf9d"/><stop offset=".5" stop-color="#b17b48"/><stop offset="1" stop-color="#f6ce8a"/></linearGradient></defs><path fill="url(#keyholeMetal)" stroke="#f7d295" d="M24 2Q28 9 34 9Q32 14 40 19Q36 29 39 36Q31 39 32 46L24 54L16 46Q17 39 9 36Q12 29 8 19Q16 14 14 9Q20 9 24 2Z"/><path fill="#180d14" stroke="#704327" stroke-width="1.6" d="M20 27A7 7 0 1 1 28 27L32 40H16Z"/><path stroke="#664021" stroke-width="2.5" stroke-linecap="round" d="M24 10v.1M24 46v.1"/></svg></button>
 <span id="whisper" role="status">Buraya kadar indiğine göre burnunu sokmaman gereken meselelere karşı hususi bir alakan var.</span>
 <svg xmlns="http://www.w3.org/2000/svg" id="gooPeek" aria-hidden="true" viewBox="0 0 186 246">
@@ -597,4 +652,102 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctyp
    try{localStorage.setItem(key,message)}catch{}
  }
  document.getElementById('courier').addEventListener('click',draw,{once:true});
-})();</script><script src="gece.js"></script></body></html>
+})();</script><script src="gece.js"></script><script>
+(()=>{
+const books=['Katre’nin Tuhaf Meseleleri','Eksi Sonsuz'],files=['katre','eksi'],cache={},toc=document.getElementById('chapters');
+let data,which,starts=[],loc=[],timer;
+function paginate(where=0){
+ step=small.matches?1:2;desk.classList.toggle('solo',step===1);
+ book=[books[which],null];loc=[0];starts=[];book.push("Ölçü");desk.replaceChildren(page(1));book.pop();
+ const el=desk.querySelector('.prose'),style=getComputedStyle(el),ctx=document.createElement('canvas').getContext('2d');
+ ctx.font=style.fontSize+' '+style.fontFamily;
+ const width=el.clientWidth-8,lines=Math.max(3,Math.floor(el.clientHeight/parseFloat(style.lineHeight))-1);
+ let pos=1;
+ data.forEach(([title,paras],chapter)=>{
+ starts.push(book.length-1);
+ let buf='',used=0,offset=pos;
+ function push(){if(buf){book.push(buf);loc.push(offset)}buf='';used=0;offset=pos}
+ for(const para of [title,...paras]){
+ let size=0;
+ if(used>=lines-1)push();
+ if(buf){buf+='\n';used++}
+ for(const word of para.split(/\s+/)){
+ const w=ctx.measureText(word).width,space=ctx.measureText(' ').width;
+ if(!size||size+w+space>width){
+ if(used>=lines)push();
+ if(size&&buf)buf+=' ';
+ used++;size=w;
+ }else{buf+=' ';size+=w+space}
+ buf+=word;pos++;
+ }
+ }
+ push()
+ });
+ if((book.length-1)%2){loc.push(pos);book.push('❦\n\nDylasa')}
+ index=Math.max(0,loc.findLastIndex(x=>x<=where));paint()
+}
+function mark(){try{localStorage.setItem('reading.'+which,loc[index])}catch{}}
+const $=x=>document.getElementById(x),d=$('okur'),desk=d.querySelector('.desk'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:760px), (max-aspect-ratio: 1/1)');
+let book,index,step,source,busy=false,start,session=0;
+function page(n,left=false){
+ const el=document.createElement('article');el.className='leaf'+(left?' verso':'');
+ for(const [tag,str] of [['small',n?'Dylasa':'✦'],['div',book[n+1]],['small','❧　'+(n+1)+'　❧']]){
+ const t=document.createElement(tag);if(tag==='div'){t.className='prose';t.tabIndex=0}
+ if(!n&&tag==='div'){
+ t.classList.add('frontis');const img=new Image();img.src=files[which]+'.webp';img.alt=which?'Fırtınalı gecede mezarlığa bakan pencere ve Kara Kitap':'Siyah kapının önünde Katre’nin ayısı ve Goo’nun şapkası';t.append(img,document.createTextNode(books[which]+'\nDylasa'))
+ }else t.textContent=str;el.append(t)
+ }
+ return el;
+}
+function paint(){
+ step=small.matches?1:2;index-=index%step;desk.classList.toggle('solo',step===1);
+ desk.replaceChildren(page(index,step===2));if(step===2)desk.append(page(index+1));
+ $('folio').textContent=(index+1)+(step===2?'–'+(index+2):'')+' / '+(book.length-1);
+ toc.value=String(starts.findLastIndex(x=>x<=index+step-1));mark();
+ $('backPage').disabled=index===0;$('nextPage').disabled=index+step>=book.length-1;
+}
+async function turn(dir){
+ if(busy||index+dir*step<0||index+dir*step>=book.length-1)return;
+ const token=session,old=index;busy=true;toc.disabled=true;index+=dir*step;
+ const flap=document.createElement('div');flap.className='flip';flap.setAttribute('aria-hidden','true');flap.inert=true;
+ const front=page(Math.min(old,index)+step-1),back=page(Math.max(old,index));back.classList.add('back');
+ flap.append(front);if(step===2)flap.append(back);
+ if(step===2){desk.children[dir>0?1:0].replaceWith(dir>0?page(index+1):page(index,true))}
+ else if(dir>0)desk.replaceChildren(page(index));
+ desk.append(flap);
+ if(!reduce.matches)await flap.animate([{transform:'rotateY(0)'},{transform:'rotateY(-83deg)',filter:'brightness(.82)'},{transform:'rotateY(-180deg)'}],{duration:540,easing:'ease-in-out',direction:dir>0?'normal':'reverse',fill:'forwards'}).finished;
+ if(token===session){paint();busy=false;toc.disabled=false}
+}
+document.querySelectorAll('#kitaplik button').forEach((btn,i)=>btn.onclick=async()=>{
+ const token=++session;source=btn;which=i;index=0;busy=true;data=null;
+ const from=btn.getBoundingClientRect();d.classList.toggle('ebony',!!i);toc.disabled=true;toc.replaceChildren(new Option('Kitap açılıyor…'));desk.replaceChildren();$('folio').textContent='';d.showModal();
+ let chapters;
+ try{chapters=cache[i]??=await fetch(files[i]+'.json').then(r=>r.json())}catch{if(token===session)toc.replaceChildren(new Option('Açılamadı. Tekrar dene.'));return}
+ if(token!==session)return;
+ data=chapters;toc.replaceChildren(new Option(books[i],'-1'),...data.map(([t],j)=>new Option(j?t:'Giriş',j)));
+ let where=0;try{where=Number(localStorage.getItem('reading.'+i))}catch{}
+ paginate(where);btn.style.visibility='hidden';
+ if(!reduce.matches){
+ const to=desk.lastChild.getBoundingClientRect(),fly=document.createElement('div');
+ fly.className='flight';fly.append(btn.firstElementChild.cloneNode(true));d.append(fly);
+ Object.assign(fly.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
+ desk.style.opacity=0;
+ await fly.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+from.width/to.width+','+from.height/to.height+')',transformOrigin:'left top'},{transform:'translateY(-14px) rotate(-3deg) scale(1.03)',offset:.77},{transform:'none'}],{duration:580,easing:'ease-out'}).finished;
+ if(token!==session)return;
+ desk.style.opacity=1;desk.animate([{opacity:0},{opacity:1}],350);
+ await fly.animate([{transform:'perspective(1500px) rotateY(0)'},{transform:'perspective(1500px) rotateY(-100deg)',opacity:0}],{duration:500,easing:'ease-in',fill:'forwards'}).finished;
+ fly.remove()
+ }
+ if(token===session){busy=false;toc.disabled=false}
+});
+$('shelve').onclick=()=>d.close();
+d.onclose=()=>{session++;source.style.visibility='';desk.style.opacity=1;d.querySelector('.flight')?.remove();source.focus({preventScroll:true})};
+$('backPage').onclick=()=>turn(-1);$('nextPage').onclick=()=>turn(1);
+d.onkeydown=e=>{if(e.target!==toc&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}};
+desk.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+desk.ontouchend=e=>{if(!start)return;const x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y))turn(x<0?1:-1)};
+toc.onchange=()=>{if(!busy){index=starts[Number(toc.value)]??0;paint()}};
+window.addEventListener('resize',()=>{clearTimeout(timer);function adjust(){if(!d.open||!data)return;if(busy){timer=setTimeout(adjust,200);return}paginate(loc[index])}timer=setTimeout(adjust,250)});
+})();
+</script></body></html>
+
